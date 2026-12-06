@@ -1,0 +1,17 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "shapenovelty"
+version = "0.1.0"
+description = "Shape distance and novelty indices for families of univariate distributions"
+readme = "README.md"
+requires-python = ">=3.8"
+license = { text = "MIT" }
+authors = [{ name = "M. Yamen AL-Mohamad", email = "yamenmohamad@tabrizu.ac.ir" }]
+dependencies = ["numpy", "scipy"]
+keywords = ["distributions", "Wasserstein", "quantile function", "novelty index", "new distributions"]
+
+[tool.setuptools.packages.find]
+where = ["src"]
