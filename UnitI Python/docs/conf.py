@@ -5,7 +5,7 @@ sys.path.insert(0, os.path.abspath('../src'))
 project = 'unit_transform_dist'
 copyright = '2026, Mohamad Yamen AL Mohamad, Ali Akbar Heydari, Hossein Jabbari Khamnei'
 author = 'Mohamad Yamen AL Mohamad, Ali Akbar Heydari, Hossein Jabbari Khamnei'
-release = '0.3.1'
+release = '0.4.0'
 
 extensions = [
     'sphinx.ext.autodoc',

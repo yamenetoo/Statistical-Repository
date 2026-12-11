@@ -6,6 +6,11 @@ Core
 .. automodule:: unit_transform_dist.core
    :members:
 
+Transformations
+---------------
+.. automodule:: unit_transform_dist.transforms
+   :members:
+
 Registry & generation
 ----------------------
 .. automodule:: unit_transform_dist.registry

@@ -9,6 +9,7 @@ import logging
 from typing import Union, Optional, Tuple, Dict, Any
 
 from .core import UnitTransformDist, FittingError, make_unit_transform, fit_unit_transform
+from .transforms import get_transformation
 
 logger = logging.getLogger(__name__)
 
@@ -212,7 +213,7 @@ def bootstrap_ci(dist: UnitTransformDist, data: npt.ArrayLike, n_bootstrap: int 
     for i in range(n_bootstrap):
         boot_sample = rng.choice(data, size=n, replace=True)
         try:
-            temp = dist.__class__(base_dist=base_dist, name="temp")
+            temp = dist.__class__(base_dist=base_dist, name="temp", transform=dist.transform)
             params = temp.fit(boot_sample)
             all_params.append(params)
         except Exception as e:
@@ -247,7 +248,8 @@ def profile_likelihood_ci(dist: UnitTransformDist, data: npt.ArrayLike,
     n_shape = base_dist.numargs
 
     # Fit MLE
-    temp = UnitTransformDist(base_dist=base_dist, name="temp")
+    tr = dist.transform
+    temp = UnitTransformDist(base_dist=base_dist, name="temp", transform=tr)
     mle_params = temp.fit(data)
     shape_params = tuple(mle_params[:n_shape])
     loc = mle_params[-2]
@@ -255,7 +257,7 @@ def profile_likelihood_ci(dist: UnitTransformDist, data: npt.ArrayLike,
     fitted = UnitTransformDist(base_dist=base_dist,
                                base_shape_params=shape_params,
                                base_loc=loc, base_scale=scale,
-                               name="fitted_temp")
+                               name="fitted_temp", transform=tr)
     mle_ll = log_likelihood(fitted, data)
     threshold = 0.5 * chdtri(1, alpha)
 
@@ -287,7 +289,8 @@ def profile_likelihood_ci(dist: UnitTransformDist, data: npt.ArrayLike,
                     return 1e10
                 try:
                     td = UnitTransformDist(base_dist=base_dist, base_shape_params=shp,
-                                           base_loc=lc, base_scale=scl, name="temp_profile")
+                                           base_loc=lc, base_scale=scl, name="temp_profile",
+                                           transform=tr)
                     ll = log_likelihood(td, data)
                     return -ll if np.isfinite(ll) else 1e10
                 except Exception:
@@ -297,6 +300,8 @@ def profile_likelihood_ci(dist: UnitTransformDist, data: npt.ArrayLike,
             for idx in nuisance_idx:
                 if idx < n_shape or idx == n_params - 1:  # shape or scale: positive
                     nuisance_bounds.append((1e-8, None))
+                elif tr.domain != "real":  # loc, fixed at its MLE (0 by default)
+                    nuisance_bounds.append((mle_params[-2], mle_params[-2]))
                 else:  # loc
                     nuisance_bounds.append((None, None))
 
@@ -315,7 +320,8 @@ def profile_likelihood_ci(dist: UnitTransformDist, data: npt.ArrayLike,
                 base_shape_params=shape_params,
                 base_loc=loc,
                 base_scale=scale,
-                name="temp"
+                name="temp",
+                transform=tr,
             )
             return log_likelihood(temp_dist, data)
         except Exception:
@@ -400,14 +406,16 @@ def profile_likelihood_ci(dist: UnitTransformDist, data: npt.ArrayLike,
 # Method of Moments (MoM) for common distributions
 # -------------------------------------------------------------------
 
-def fit_moments(data: npt.ArrayLike, base_dist_name: str) -> UnitTransformDist:
+def fit_moments(data: npt.ArrayLike, base_dist_name: str,
+                transform="unit") -> UnitTransformDist:
     """
     Fit using Method of Moments for supported distributions.
     Falls back to MLE if not supported.
     """
     data = np.asarray(data)
-    # Transform to X = 1/Y - 1
-    x = 1.0 / data - 1.0
+    # Back to the baseline scale, X = g^{-1}(Y)
+    tr = get_transformation(transform)
+    x = tr.ginv(data)
     mean = np.mean(x)
     var = np.var(x, ddof=1)  # sample variance
 
@@ -451,7 +459,7 @@ def fit_moments(data: npt.ArrayLike, base_dist_name: str) -> UnitTransformDist:
     else:
         # Fallback to MLE
         logger.warning(f"MoM not implemented for {base_dist_name}, using MLE.")
-        return fit_unit_transform(data, base_dist_name)
+        return fit_unit_transform(data, base_dist_name, transform=tr)
 
     # Build the UnitTransformDist with these parameters
     return UnitTransformDist(
@@ -459,7 +467,8 @@ def fit_moments(data: npt.ArrayLike, base_dist_name: str) -> UnitTransformDist:
         base_shape_params=shape_params,
         base_loc=loc,
         base_scale=scale,
-        name=f"unit_{base_dist_name}_mom"
+        name=f"{tr.name}_{base_dist_name}_mom",
+        transform=tr,
     )
 
 # -------------------------------------------------------------------

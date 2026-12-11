@@ -1,387 +1,203 @@
+<div align="center">
+
 # unit_transform_dist
 
-**A scipy‑style package for probability distributions on (0,1) via the unit transform**  
-`Y = 1 / (1 + X)`,   `X > 0`
+**Probability distributions on (0, 1) built from any `scipy.stats` baseline through seven monotone transformations: densities, fitting, model selection, regression, mixtures, Bayesian and censored-data inference in Python**
 
-[![CI](https://github.com/yamenetoo/Statistical-Repository/actions/workflows/unit-transform-dist-ci.yml/badge.svg)](https://github.com/yamenetoo/Statistical-Repository/actions/workflows/unit-transform-dist-ci.yml)
-[![PyPI version](https://badge.fury.io/py/unit_transform_dist.svg)](https://badge.fury.io/py/unit_transform_dist)
-[![Python versions](https://img.shields.io/pypi/pyversions/unit_transform_dist.svg)](https://pypi.org/project/unit_transform_dist/)
-[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
+[![Tests](https://github.com/yamenetoo/Statistical-Repository/actions/workflows/unit-transform-dist-ci.yml/badge.svg)](https://github.com/yamenetoo/Statistical-Repository/actions/workflows/unit-transform-dist-ci.yml)
+[![Python](https://img.shields.io/badge/python-3.10%20%7C%203.11%20%7C%203.12%20%7C%203.13-blue.svg)](https://github.com/yamenetoo/Statistical-Repository/blob/main/UnitI%20Python/pyproject.toml)
+[![PyPI](https://img.shields.io/pypi/v/unit_transform_dist.svg)](https://pypi.org/project/unit_transform_dist/)
+[![Version](https://img.shields.io/badge/version-0.4.0-orange.svg)](https://github.com/yamenetoo/Statistical-Repository/blob/main/UnitI%20Python/CHANGELOG.md)
+[![License: MIT](https://img.shields.io/badge/license-MIT-green.svg)](https://github.com/yamenetoo/Statistical-Repository/blob/main/UnitI%20Python/LICENSE)
 
----
+[Transformations](#transformations) ·
+[Example](#example) ·
+[Model selection](#choosing-a-baseline-and-a-transformation) ·
+[Tutorial](https://github.com/yamenetoo/Statistical-Repository/blob/main/UnitI%20Python/docs/tutorial.rst) ·
+[API reference](https://github.com/yamenetoo/Statistical-Repository/blob/main/UnitI%20Python/docs/api.rst) ·
+[Changelog](https://github.com/yamenetoo/Statistical-Repository/blob/main/UnitI%20Python/CHANGELOG.md)
 
-## Overview
-
-`unit_transform_dist` is a lightweight Python package that **creates continuous probability distributions on the open interval (0,1)** from any continuous distribution defined on `(0, ∞)` available in `scipy.stats`.
-
-The transformation is:
-
-$$
-Y = \frac{1}{1 + X}, \quad X > 0
-$$
-
-This mapping is **strictly decreasing** and maps `(0, ∞)` onto `(0, 1)`. The package provides a generic class `UnitTransformDist` that inherits from `scipy.stats.rv_continuous`, so all standard methods (`pdf`, `cdf`, `ppf`, `rvs`, `sf`, `isf`, `stats`, etc.) are available.
-
-Additionally, the package includes **advanced statistical tools**:
-
-- Maximum Likelihood Estimation (MLE) fitting
-- L-moment matching estimation (`fit_lmoments`), robust and applicable to any base distribution
-- Automatic model selection across all candidate base distributions (`auto_select_distribution`)
-- Model selection (AIC, BIC)
-- Goodness‑of‑fit tests (Kolmogorov–Smirnov, Cramér–von Mises, Anderson–Darling)
-- Hazard and cumulative hazard functions
-- Bootstrap and (correctly nuisance-profiled) profile‑likelihood confidence intervals
-- Method of Moments estimation for common distributions
-- **Regression**: `UnitTransformRegression`, a beta-regression-style model for (0,1) responses with covariates
-- **Mixture models**: `UnitTransformMixture`, EM-fit finite mixtures for multimodal (0,1) data
-- **Bayesian estimation**: MAP estimation and a dependency-free Metropolis-Hastings sampler
-- **Censored & truncated data**: MLE fitting under right/left/interval censoring and window truncation
-- **Diagnostics**: Pearson, Cox-Snell, and randomised quantile residuals; Cook's-distance-like influence
-- Publication‑ready plotting (PDF, CDF, SF, Q‑Q, P‑P)
-- A registry of all 50+ positive‑support distributions from `scipy.stats`
-- Fully typed (`py.typed`), tested (pytest, 54 tests), and packaged with a standard `src/` layout
+</div>
 
 ---
+
+Proportions, rates, indices and probabilities live on the unit interval, and the beta
+distribution is rarely flexible enough for them. `unit_transform_dist` builds a new
+distribution on (0, 1) for every pair of a baseline law $X$ from `scipy.stats` and a
+monotone map $g$, by setting $Y = g(X)$. Each pair is a full `scipy.stats.rv_continuous`
+object with exact density, distribution, quantile and random-number functions, so the
+whole `scipy` toolbox works on it, and the package adds maximum-likelihood fitting,
+automatic selection of the baseline and the transformation, goodness-of-fit tests,
+regression, mixtures, Bayesian estimation and censored-data methods.
+
+<p align="center">
+  <img src="https://raw.githubusercontent.com/yamenetoo/Statistical-Repository/main/UnitI%20Python/examples/demo.png" alt="Densities of seven unit-interval transformations of a gamma and a normal baseline" width="95%">
+</p>
+
+## Features
+
+- **Seven transformations.** `unit` $1/(1+X)$, `rational` $X/(1+X)$, `exponential` $e^{-X}$ and `tanh` $1-\tanh(X/2)$ for baselines on $(0,\infty)$; `logit`, `probit` and `cloglog` for baselines on the whole real line. They are the transformations of the R package [UnitTrans](https://cran.r-project.org/package=UnitTrans), plus the original unit transform of this package. You can register your own with `register_transformation`.
+- **Any baseline.** Every continuous `scipy.stats` family: 50+ families on $(0,\infty)$ and, for the real-line maps, also the families on $\mathbb{R}$ (normal, logistic, Gumbel, Student t, skew-normal, ...). `check_domain` and `detect_transformations` say which pairs are valid.
+- **Exact and stable.** $f_Y(y) = f_X(g^{-1}(y))\,|dg^{-1}(y)/dy|$ with the log-Jacobian in closed form; tail probabilities come from the baseline's own `cdf`/`sf` and quantiles from its `ppf`/`isf`, never from `1 - p`.
+- **Fitting.** Maximum likelihood (`fit_unit_transform`), L-moments, method of moments, and MAP or Metropolis-Hastings estimation. For $(0,\infty)$ maps the baseline location is fixed at 0 so the support of $Y$ stays inside (0, 1).
+- **Model selection.** `fit_all`, `best_model` and `auto_select_distribution` fit every (baseline, transformation) pair and rank them by AIC, BIC or log-likelihood, with Kolmogorov-Smirnov p-values.
+- **Inference and diagnostics.** Kolmogorov-Smirnov, Cramér-von Mises and Anderson-Darling tests; bootstrap and profile-likelihood confidence intervals; hazard functions; Pearson, Cox-Snell and randomised quantile residuals; Cook's distance.
+- **Models for (0, 1) data.** Beta-regression-style `UnitTransformRegression`, finite mixtures fitted by EM (`UnitTransformMixture`), and fitting under right, left and interval censoring or truncation (`fit_censored`).
+- **Plots.** PDF, CDF, survival, Q-Q and P-P plots with matplotlib.
 
 ## Installation
 
 ```bash
 pip install unit_transform_dist
+pip install "git+https://github.com/yamenetoo/Statistical-Repository.git#subdirectory=UnitI Python"   # development version
 ```
 
-For the latest development version:
+Requires Python 3.10 or later, NumPy 1.21 or later, SciPy 1.7 or later and matplotlib 3.4 or later.
 
-```bash
-pip install "git+https://github.com/yamenetoo/Statistical-Repository.git#subdirectory=UnitI Python"
-```
+## Transformations
 
----
-
-## Quick Start
+| name | $Y = g(X)$ | $X = g^{-1}(Y)$ | baseline $X$ on | monotone |
+|---|---|---|---|---|
+| `unit` (default) | $1/(1+X)$ | $1/Y - 1$ | $[0, \infty)$ | decreasing |
+| `rational` | $X/(1+X)$ | $Y/(1-Y)$ | $[0, \infty)$ | increasing |
+| `exponential` | $e^{-X}$ | $-\log Y$ | $(0, \infty)$ | decreasing |
+| `tanh` | $2/(1+e^{X}) = 1-\tanh(X/2)$ | $\log(2/Y - 1)$ | $(0, \infty)$ | decreasing |
+| `logit` | $1/(1+e^{-X})$ | $\log\{Y/(1-Y)\}$ | $\mathbb{R}$ | increasing |
+| `probit` | $\Phi(X)$ | $\Phi^{-1}(Y)$ | $\mathbb{R}$ | increasing |
+| `cloglog` | $1-\exp(-e^{X})$ | $\log\{-\log(1-Y)\}$ | $\mathbb{R}$ | increasing |
 
 ```python
-from unit_transform_dist import make_unit_transform, plot_pdf
+import unit_transform_dist as utd
 
-# Create a unit‑transformed Gamma distribution with shape 2.5
-dist = make_unit_transform("gamma", base_shape_params=(2.5,))
-
-# Evaluate PDF at y = 0.3
-print(dist.pdf(0.3))          # 2.888...
-
-# Generate random samples
-samples = dist.rvs(size=1000, random_state=42)
-
-# Plot the PDF
-plot_pdf(dist)
+utd.trans_list()                     # the table above, as a list of dicts
+utd.detect_transformations("norm")   # ['logit', 'probit', 'cloglog']
+utd.detect_transformations("gamma")  # all seven
 ```
 
----
+Some pairs are known laws: an exponential baseline with `exponential` gives a beta law
+($X \sim \mathrm{Exp}(\lambda) \Rightarrow e^{-X} \sim \mathrm{Beta}(\lambda, 1)$), a beta-prime
+baseline with `rational` gives $\mathrm{Beta}(a, b)$, and `logit` with a normal baseline
+is the logit-normal law, which equals `unit` and `rational` with a log-normal baseline.
+The test suite checks each of these identities.
 
-## The Unit Transform in Detail
-
-The transformation is particularly useful when modelling **proportions**, **probabilities**, or **survival fractions** that lie in (0,1). It is the inverse of the common odds transformation.
-
-For a base distribution `X` with PDF `f_X`, CDF `F_X`, and quantile function `Q_X`, the transformed variable `Y = 1/(1+X)` has:
-
-- **PDF**:  
-  $$ f_Y(y) = f_X\!\left(\frac{1}{y} - 1\right) \cdot \frac{1}{y^2}, \quad 0 < y < 1 $$
-
-- **CDF**:  
-  $$ F_Y(y) = 1 - F_X\!\left(\frac{1}{y} - 1\right) $$
-
-- **Quantile function**:  
-  $$ Q_Y(p) = \frac{1}{1 + Q_X(1-p)} $$
-
-All these are implemented analytically, ensuring high speed and numerical accuracy.
-
----
-
-## Features
-
-### 1. Core Distribution Class
+## Example
 
 ```python
-from unit_transform_dist import UnitTransformDist
-from scipy import stats
+import unit_transform_dist as utd
 
-# Direct instantiation
-base = stats.gamma
-dist = UnitTransformDist(base_dist=base, base_shape_params=(2.5,))
+# Y = exp(-X) with X ~ Gamma(2.5): a scipy.stats distribution on (0, 1)
+d = utd.make_unit_transform("gamma", base_shape_params=(2.5,), transform="exponential")
+d.pdf(0.3), d.cdf(0.3), d.ppf(0.5)   # (0.994, 0.790, 0.114)
+d.mean()                             # 0.177 = 2 ** -2.5
+y = d.rvs(size=1000, random_state=1)
 
-# All scipy methods work
-print(dist.mean(), dist.std())
+# Maximum-likelihood fit of a Weibull baseline under the rational map
+f = utd.fit_unit_transform(y, "weibull_min", transform="rational")
+f.base_shape_params, f.base_scale
+
+# The default transform is the original Y = 1 / (1 + X)
+utd.make_unit_transform("gamma", base_shape_params=(2.5,)).pdf(0.3)   # 2.889
 ```
 
-### 2. Factory Function
+### Choosing a baseline and a transformation
 
 ```python
-dist = make_unit_transform("lognorm", base_shape_params=(0.5,))
+truth = utd.make_unit_transform("weibull_min", (1.8,), base_scale=0.7, transform="rational")
+y = truth.rvs(size=800, random_state=1)
+
+ranking = utd.fit_all(y, dists=("gamma", "weibull_min", "lognorm", "norm"))
+for r in ranking[:3]:
+    print(r["transform"], r["name"], round(r["aic"], 1), r["n_params"])
+# probit weibull_min -963.8 3
+# rational weibull_min -961.6 2
+# logit weibull_min -959.6 3
+
+best = utd.best_model(y)        # the top fitted distribution; best.ranking holds the table
+utd.auto_select_distribution(y, transforms="all", top_n=5)   # every admissible scipy family
 ```
 
-### 3. Fitting (MLE)
+`fit_all` and `best_model` try the pairs you list; `auto_select_distribution` tries every
+admissible `scipy.stats` family (slow families such as `studentized_range` only with
+`include_slow=True`). Pairs a baseline cannot support, such as `norm` with `unit`, are
+skipped.
+
+### Inference, regression and other models
 
 ```python
-from unit_transform_dist import fit_unit_transform
-
-data = dist.rvs(size=500)
-fitted = fit_unit_transform(data, "gamma")
-print(fitted.base_shape_params)  # estimated shape
-```
-
-The base location is fixed at 0 by default (`floc=0`), because the unit
-transform assumes `X > 0`. Pass `floc=None` to estimate it freely.
-
-### 4. Model Selection & Goodness‑of‑fit
-
-```python
-from unit_transform_dist import aic, bic, ks_test, summary
-
-print("AIC:", aic(fitted, data))
-print("BIC:", bic(fitted, data))
-
-ks_stat, ks_p = ks_test(fitted, data)
-summary(fitted, data)   # prints a formatted table
-```
-
-### 5. Hazard Functions
-
-```python
-from unit_transform_dist import hazard, cumulative_hazard
-
-y = np.linspace(0.1, 0.9, 100)
-h = hazard(fitted, y)
-H = cumulative_hazard(fitted, y)
-```
-
-### 6. Plotting
-
-```python
-from unit_transform_dist import plot_pdf, plot_cdf, plot_sf, plot_all, qq_plot, pp_plot
-
-plot_pdf(fitted)
-plot_all(fitted)                # 2x2 panel: PDF, CDF, SF, histogram
-qq_plot(fitted, data)           # quantile‑quantile plot
-```
-
-### 7. Confidence Intervals
-
-```python
-from unit_transform_dist import bootstrap_ci, profile_likelihood_ci
-
-bootstrap_ci(fitted, data, n_bootstrap=1000)
-profile_likelihood_ci(fitted, data, param_index=0)   # for shape parameter
-```
-
-### 8. Method of Moments
-
-```python
-from unit_transform_dist import fit_moments
-
-mom_dist = fit_moments(data, "gamma")   # fast, no optimisation
-```
-
-### 9. Registry of All Distributions
-
-```python
-from unit_transform_dist import get_registry, load_all
-
-registry, failed = get_registry()       # builds all 50+ dists
-all_dists, failed = load_all()          # cached version
-unit_expon = all_dists["expon"]
-```
-
-### 10. Regression on (0,1) responses
-
-```python
-from unit_transform_dist import UnitTransformRegression
-import numpy as np
-
-model = UnitTransformRegression("gamma", link="log")
-model.fit(X, y)              # X: (n, p) covariates, y: (n,) in (0,1)
-model.predict_scale(X_new)   # fitted scale parameter per row
-model.predict_mean(X_new)    # E[Y | X] per row
-model.summary()
-```
-
-### 11. Mixture models
-
-```python
-from unit_transform_dist import UnitTransformMixture
-
-mix = UnitTransformMixture(["gamma", "gamma"])   # 2-component mixture
-mix.fit(data, n_init=3, random_state=0)
-mix.weights_          # mixing proportions
-mix.pdf(y_grid)
-mix.aic(data), mix.bic(data)
-```
-
-### 12. Bayesian estimation
-
-```python
-from unit_transform_dist import map_estimate, metropolis_hastings, posterior_summary, PriorSpec
-
-# MAP with a weak informative prior on the shape parameter
-priors = PriorSpec().add(0, lambda v: -0.5 * ((v - 2.0) / 1.0) ** 2)
-fitted_map = map_estimate(data, "gamma", priors=priors)
-
-# Full posterior via random-walk Metropolis-Hastings (no external MCMC dependency)
-result = metropolis_hastings(data, "gamma", n_samples=5000, burn_in=1000)
-posterior_summary(result)   # {'shape1': (mean, lower, upper), ...}
-```
-
-### 13. Censored and truncated data
-
-```python
-from unit_transform_dist import fit_censored
-
-# status: 0=exact, 1=right-censored, 2=left-censored, 3=interval-censored
-fitted = fit_censored(data, "gamma", status=status, upper=upper_bounds)
-
-# Truncated observation window (a, b) subset of (0,1)
-fitted_trunc = fit_censored(windowed_data, "gamma", truncation=(0.1, 0.9))
-```
-
-### 14. Diagnostics
-
-```python
-from unit_transform_dist import pearson_residuals, cox_snell_residuals, quantile_residuals, cooks_distance
-
-quantile_residuals(fitted, data)                        # ~N(0,1) if well-specified
-cooks_distance(UnitTransformDist, base_dist, data)       # per-observation influence
-```
-
-### 15. Automatic model selection
-
-```python
-from unit_transform_dist import auto_select_distribution
-
-results = auto_select_distribution(data, criterion="aic", top_n=5)
-for r in results:
-    print(r["name"], r["aic"], r["bic"])
-```
-
-### 16. Extended Convenience Class
-
-```python
-from unit_transform_dist import UnitTransformExtras
-
-model = UnitTransformExtras(fitted, data)
-model.summary()
-model.qq_plot()
-model.bootstrap_ci()
-```
-
----
-
-## Advanced Example
-
-Here is a complete workflow that creates data, fits, evaluates, and visualises:
-
-```python
-import numpy as np
-import matplotlib.pyplot as plt
 from unit_transform_dist import (
-    make_unit_transform,
-    fit_unit_transform,
-    UnitTransformExtras,
-    plot_all,
+    UnitTransformExtras, UnitTransformRegression, UnitTransformMixture,
+    fit_censored, map_estimate, metropolis_hastings, posterior_summary,
+    quantile_residuals,
 )
 
-# Generate data
-true = make_unit_transform("gamma", base_shape_params=(2.5,))
-data = true.rvs(size=200, random_state=42)
+fitted = utd.fit_unit_transform(y, "gamma", transform="rational")
+model = UnitTransformExtras(fitted, y)
+model.summary()               # log-likelihood, AIC/BIC, KS, CvM and AD tests
+model.bootstrap_ci()          # parameter intervals, refitted under the same transform
+quantile_residuals(fitted, y)
 
-# Fit
-fitted = fit_unit_transform(data, "gamma")
+map_estimate(y, "gamma", transform="rational")                 # MAP / MLE
+posterior_summary(metropolis_hastings(y, "gamma", transform="rational"))
 
-# Wrap for convenience
-model = UnitTransformExtras(fitted, data)
-model.summary()
-
-# Plots
-plot_all(fitted)
-plt.show()
-
-# Check bootstrap CI
-print(model.bootstrap_ci())
+UnitTransformRegression("gamma", link="log").fit(X, y)         # covariates on the scale
+UnitTransformMixture(["gamma", "gamma"]).fit(y, random_state=0)
+fit_censored(y, "gamma", status=status, upper=upper)           # censored or truncated data
 ```
 
-Output summary:
+Regression, mixtures, censored fitting, L-moments and Cook's distance currently use the
+default `unit` transform; MLE, method of moments, bootstrap and profile-likelihood
+intervals, MAP and Metropolis-Hastings and model selection accept every transformation.
 
-```
-=== Summary for unit_gamma_fitted ===
-Number of observations: 200
-Number of parameters: 3
-Log‑likelihood: 142.3145
-AIC: -278.6290
-BIC: -268.4512
-
---- Fitted parameters ---
-Shape parameters: (2.4897,)
-Location: -0.0124
-Scale: 0.9865
-
---- Goodness‑of‑fit ---
-KS statistic: 0.0432, p‑value: 0.7911
-CvM statistic: 0.0441, p‑value: 0.8352
-AD statistic: 0.2013
-  Critical values: {0.15: 0.576, 0.10: 0.656, 0.05: 0.787, 0.025: 0.918, 0.01: 1.092}
-```
-
----
-
-## Documentation
-
-The API reference and a tutorial are in the [`docs/`](https://github.com/yamenetoo/Statistical-Repository/tree/main/UnitI%20Python/docs) folder (Sphinx sources).  
-For now, consult the docstrings:
+### Your own transformation
 
 ```python
-help(UnitTransformDist)
-help(make_unit_transform)
+import numpy as np
+from unit_transform_dist import Transformation, register_transformation
+
+register_transformation(Transformation(
+    "sqexp", "Y = exp(-X^2)", "X = sqrt(-log Y)", domain="nonneg", decreasing=True,
+    g=lambda x: np.exp(-x ** 2),
+    ginv=lambda y: np.sqrt(-np.log(y)),
+    logjac=lambda y: -np.log(2 * y * np.sqrt(-np.log(y))),   # log |d g^{-1}(y) / dy|
+))
+utd.make_unit_transform("halfnorm", transform="sqexp").pdf(0.5)
 ```
 
----
+## Related software
 
-## Authors
-
-- **Mohamad Yamen AL Mohamad** (yamenmohamad@tabrizu.ac.ir)  
-- **Ali Akbar Heydari** (heydari@tabrizu.ac.ir)  
-- **Hossein Jabbari Khamnei** (h_jabbari@tabrizu.ac.ir)  
-
-*Department of Statistics, University of Tabriz, Tabriz, Iran*
-
----
+In R, [UnitTrans](https://cran.r-project.org/package=UnitTrans) (M. Y. AL Mohamad and
+A. A. Heydari) provides the same transformations with `dtrans`/`ptrans`/`qtrans`/`rtrans`,
+fitting and model selection, and [betareg](https://CRAN.R-project.org/package=betareg)
+and [gamlss](https://CRAN.R-project.org/package=gamlss) provide regression for (0, 1)
+responses. In Python, `scipy.stats` offers the beta family and `statsmodels` offers beta
+regression. `unit_transform_dist` turns every `scipy.stats` family into a family on
+(0, 1) under seven maps, with fitting and selection across all of them.
 
 ## Citation
 
-If you use `unit_transform_dist` in your research, please cite:
+If you use `unit_transform_dist` in published work, please cite it:
 
-```
-@software{unit_transform_dist2026,
-  author = {AL Mohamad, Mohamad Yamen and Heydari, Ali Akbar and Jabbari Khamnei, Hossein},
-  title = {unit_transform_dist: Probability distributions on (0,1) via the unit transform},
-  year = {2026},
-  url = {https://github.com/yamenetoo/Statistical-Repository/tree/main/UnitI%20Python}
+```bibtex
+@software{almohamad_unit_transform_dist,
+  author  = {AL-Mohamad, M. Yamen and Heydari, Ali Akbar and Jabbari Khamnei, Hossein},
+  title   = {unit\_transform\_dist: Probability distributions on (0,1) from transformed baselines},
+  year    = {2026},
+  version = {0.4.0},
+  url     = {https://github.com/yamenetoo/Statistical-Repository/tree/main/UnitI%20Python}
 }
 ```
 
----
+## Contributing
+
+Bug reports and pull requests are welcome; see
+[CONTRIBUTING.md](https://github.com/yamenetoo/Statistical-Repository/blob/main/UnitI%20Python/CONTRIBUTING.md).
+Please open an [issue](https://github.com/yamenetoo/Statistical-Repository/issues) to
+discuss larger changes first.
 
 ## License
 
-This project is licensed under the **MIT License** – see the [LICENSE](LICENSE) file for details.
+`unit_transform_dist` is released under the
+[MIT License](https://github.com/yamenetoo/Statistical-Repository/blob/main/UnitI%20Python/LICENSE).
 
----
-
-## Contributing
-
-Contributions are welcome! Please open an issue or submit a pull request on [GitHub](https://github.com/yamenetoo/Statistical-Repository).
-
----
-
-## Acknowledgements
-
-This package builds on the excellent `scipy.stats` infrastructure and is inspired by the need for flexible bounded‑domain distributions in statistics and machine learning.
-
-```
- 
+Developed by M. Yamen AL-Mohamad ([ORCID 0009-0009-1665-7203](https://orcid.org/0009-0009-1665-7203)),
+Ali Akbar Heydari and Hossein Jabbari Khamnei, Department of Statistics, University of Tabriz.

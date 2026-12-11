@@ -35,3 +35,16 @@ Regression on proportions
 
 See the README for the full feature list, including mixtures, Bayesian
 estimation, censored/truncated fitting, and diagnostics.
+
+Transformations
+---------------
+
+Seven maps from (0, inf) or the real line to (0, 1) are available
+(``unit``, ``rational``, ``exponential``, ``logit``, ``tanh``, ``probit``,
+``cloglog``)::
+
+   from unit_transform_dist import fit_unit_transform, best_model, trans_list
+
+   fitted = fit_unit_transform(data, "gamma", transform="rational")
+   best = best_model(data)          # searches distributions and transforms
+   print(trans_list())

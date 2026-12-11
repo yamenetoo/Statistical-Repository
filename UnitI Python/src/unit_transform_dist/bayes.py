@@ -13,6 +13,14 @@ import numpy.typing as npt
 from scipy.optimize import minimize
 
 from .core import UnitTransformDist, FittingError
+from .transforms import get_transformation
+
+
+def _default_floc(transform, floc):
+    """loc is fixed at 0 for (0, inf) transformations unless floc=None is passed."""
+    if floc == "auto":
+        return None if get_transformation(transform).domain == "real" else 0.0
+    return floc
 
 __all__ = ["map_estimate", "metropolis_hastings", "PriorSpec"]
 
@@ -41,14 +49,16 @@ class PriorSpec:
         return total
 
 
-def _log_posterior(params, base_dist, data, n_shape, priors: Optional[PriorSpec]):
+def _log_posterior(params, base_dist, data, n_shape, priors: Optional[PriorSpec],
+                   transform="unit"):
     shape_params = tuple(params[:n_shape])
     loc, scale = params[-2], params[-1]
     if scale <= 0 or any(p <= 0 for p in shape_params) if n_shape else scale <= 0:
         return -np.inf
     try:
         dist = UnitTransformDist(base_dist=base_dist, base_shape_params=shape_params,
-                                  base_loc=loc, base_scale=scale, name="temp_bayes")
+                                  base_loc=loc, base_scale=scale, name="temp_bayes",
+                                  transform=transform)
         ll = np.sum(dist.logpdf(data))
         if not np.isfinite(ll):
             return -np.inf
@@ -60,10 +70,14 @@ def _log_posterior(params, base_dist, data, n_shape, priors: Optional[PriorSpec]
 
 def map_estimate(data: npt.ArrayLike, base_dist_name: str,
                   priors: Optional[PriorSpec] = None,
-                  x0: Optional[npt.ArrayLike] = None) -> UnitTransformDist:
+                  x0: Optional[npt.ArrayLike] = None,
+                  transform="unit", floc="auto") -> UnitTransformDist:
     """
     Maximum a posteriori estimate: like MLE, but maximises log-likelihood
     plus log-prior density. With `priors=None` this reduces to MLE.
+
+    For (0, inf) transformations the baseline location is fixed at 0 by
+    default; pass ``floc=None`` to estimate it, or a number to fix it there.
     """
     from scipy import stats
     data = np.asarray(data, dtype=float)
@@ -77,10 +91,15 @@ def map_estimate(data: npt.ArrayLike, base_dist_name: str,
         x0[-1] = 1.0
 
     def neg_log_post(params):
-        lp = _log_posterior(params, base_dist, data, n_shape, priors)
+        lp = _log_posterior(params, base_dist, data, n_shape, priors, transform)
         return -lp if np.isfinite(lp) else 1e10
 
+    floc = _default_floc(transform, floc)
     bounds = [(1e-8, None)] * n_shape + [(None, None), (1e-8, None)]
+    if floc is not None:
+        x0 = np.array(x0, dtype=float)
+        x0[-2] = floc
+        bounds[-2] = (floc, floc)
     result = minimize(neg_log_post, x0, bounds=bounds, method='L-BFGS-B')
     if not result.success:
         raise FittingError(f"MAP optimisation failed: {result.message}")
@@ -90,7 +109,8 @@ def map_estimate(data: npt.ArrayLike, base_dist_name: str,
     loc, scale = params[-2], params[-1]
     return UnitTransformDist(base_dist=base_dist, base_shape_params=shape_params,
                               base_loc=loc, base_scale=scale,
-                              name=f"unit_{base_dist_name}_map")
+                              name=f"{get_transformation(transform).name}_{base_dist_name}_map",
+                              transform=transform)
 
 
 def metropolis_hastings(data: npt.ArrayLike, base_dist_name: str,
@@ -98,11 +118,14 @@ def metropolis_hastings(data: npt.ArrayLike, base_dist_name: str,
                          proposal_scale: float = 0.05,
                          priors: Optional[PriorSpec] = None,
                          x0: Optional[npt.ArrayLike] = None,
-                         random_state: Optional[int] = None) -> Dict[str, np.ndarray]:
+                         random_state: Optional[int] = None,
+                         transform="unit", floc="auto") -> Dict[str, np.ndarray]:
     """
     Random-walk Metropolis-Hastings sampler over (shape_params..., loc, scale),
     working on a log-transformed scale for positivity-constrained parameters
     (all shape params and scale; loc is sampled on its natural scale).
+    For (0, inf) transformations loc stays fixed at 0 by default
+    (``floc=None`` samples it too).
 
     Returns
     -------
@@ -123,7 +146,10 @@ def metropolis_hastings(data: npt.ArrayLike, base_dist_name: str,
         x0[-2] = 0.0
         x0[-1] = 1.0
     current = np.array(x0, dtype=float)
-    current_lp = _log_posterior(current, base_dist, data, n_shape, priors)
+    floc = _default_floc(transform, floc)
+    if floc is not None:
+        current[-2] = floc
+    current_lp = _log_posterior(current, base_dist, data, n_shape, priors, transform)
 
     positive_mask = np.array([True] * n_shape + [False, True])  # shapes & scale are positive
 
@@ -138,10 +164,10 @@ def metropolis_hastings(data: npt.ArrayLike, base_dist_name: str,
         for i in range(n_params):
             if positive_mask[i]:
                 proposal[i] = current[i] * np.exp(step[i])
-            else:
+            elif floc is None:
                 proposal[i] = current[i] + step[i]
 
-        prop_lp = _log_posterior(proposal, base_dist, data, n_shape, priors)
+        prop_lp = _log_posterior(proposal, base_dist, data, n_shape, priors, transform)
         log_alpha = prop_lp - current_lp
         if np.log(rng.uniform()) < log_alpha:
             current, current_lp = proposal, prop_lp
