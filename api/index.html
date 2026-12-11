@@ -1,0 +1,2655 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Distributions on (0,1) built by transforming baseline distributions">
+      
+      
+      
+        <link rel="canonical" href="https://yamenetoo.github.io/Statistical-Repository/api/">
+      
+      
+        <link rel="prev" href="../theory/">
+      
+      
+        <link rel="next" href="../references/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
+    
+    
+      
+        <title>API reference - unit_transform_dist</title>
+      
+    
+    
+      <link rel="stylesheet" href="../assets/stylesheets/main.57a0d79d.min.css">
+      
+        
+        <link rel="stylesheet" href="../assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../assets/_mkdocstrings.css">
+    
+    <script>__md_scope=new URL("..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#api-reference" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href=".." title="unit_transform_dist" class="md-header__button md-logo" aria-label="unit_transform_dist" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            unit_transform_dist
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              API reference
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="Dark mode"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Dark mode" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m17.75 4.09-2.53 1.94.91 3.06-2.63-1.81-2.63 1.81.91-3.06-2.53-1.94L12.44 4l1.06-3 1.06 3zm3.5 6.91-1.64 1.25.59 1.98-1.7-1.17-1.7 1.17.59-1.98L15.75 11l2.06-.05L18.5 9l.69 1.95zm-2.28 4.95c.83-.08 1.72 1.1 1.19 1.85-.32.45-.66.87-1.08 1.27C15.17 23 8.84 23 4.94 19.07c-3.91-3.9-3.91-10.24 0-14.14.4-.4.82-.76 1.27-1.08.75-.53 1.93.36 1.85 1.19-.27 2.86.69 5.83 2.89 8.02a9.96 9.96 0 0 0 8.02 2.89m-1.64 2.02a12.08 12.08 0 0 1-7.8-3.47c-2.17-2.19-3.33-5-3.49-7.82-2.81 3.14-2.7 7.96.31 10.98 3.02 3.01 7.84 3.12 10.98.31"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="slate" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="Light mode"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Light mode" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 7a5 5 0 0 1 5 5 5 5 0 0 1-5 5 5 5 0 0 1-5-5 5 5 0 0 1 5-5m0 2a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3m0-7 2.39 3.42C13.65 5.15 12.84 5 12 5s-1.65.15-2.39.42zM3.34 7l4.16-.35A7.2 7.2 0 0 0 5.94 8.5c-.44.74-.69 1.5-.83 2.29zm.02 10 1.76-3.77a7.131 7.131 0 0 0 2.38 4.14zM20.65 7l-1.77 3.79a7.02 7.02 0 0 0-2.38-4.15zm-.01 10-4.14.36c.59-.51 1.12-1.14 1.54-1.86.42-.73.69-1.5.83-2.29zM12 22l-2.41-3.44c.74.27 1.55.44 2.41.44.82 0 1.63-.17 2.37-.44z"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+      <div class="md-header__source">
+        <a href="https://github.com/yamenetoo/Statistical-Repository" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    yamenetoo/Statistical-Repository
+  </div>
+</a>
+      </div>
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href=".." title="unit_transform_dist" class="md-nav__button md-logo" aria-label="unit_transform_dist" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    unit_transform_dist
+  </label>
+  
+    <div class="md-nav__source">
+      <a href="https://github.com/yamenetoo/Statistical-Repository" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    yamenetoo/Statistical-Repository
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href=".." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Home
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../getting-started/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Getting started
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_3" id="__nav_3_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    User guide
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    User guide
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../transformations/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Transformations
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../fitting/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Fitting and model selection
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../inference/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Inference (bootstrap, Bayes, censoring)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../regression-mixtures/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Regression and mixtures
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../custom/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Your own transformation
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../theory/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Theory
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    API reference
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    API reference
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#core" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Core
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Core">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#unit_transform_dist.core" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        core
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="core">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#unit_transform_dist.core.UnitTransformDist" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        UnitTransformDist
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="UnitTransformDist">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#unit_transform_dist.core.UnitTransformDist--parameters" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Parameters
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#unit_transform_dist.core.UnitTransformDist.fit" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        fit
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#unit_transform_dist.core.fit_unit_transform" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        fit_unit_transform
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#unit_transform_dist.core.make_unit_transform" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        make_unit_transform
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#transformations" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Transformations
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Transformations">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#unit_transform_dist.transforms" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        transforms
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="transforms">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#unit_transform_dist.transforms--transformspy" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        transforms.py
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#unit_transform_dist.transforms.Transformation" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Transformation
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Transformation">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#unit_transform_dist.transforms.Transformation--attributes" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Attributes
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#unit_transform_dist.transforms.check_domain" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        check_domain
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#unit_transform_dist.transforms.detect_transformations" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        detect_transformations
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#unit_transform_dist.transforms.forward_transformation" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        forward_transformation
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#unit_transform_dist.transforms.get_transformation" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        get_transformation
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#unit_transform_dist.transforms.inverse_transformation" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        inverse_transformation
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#unit_transform_dist.transforms.register_transformation" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        register_transformation
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#unit_transform_dist.transforms.trans_list" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        trans_list
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="trans_list">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#unit_transform_dist.transforms.trans_list--returns" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Returns
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#model-selection" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Model selection
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Model selection">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#unit_transform_dist.model_selection" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        model_selection
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="model_selection">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#unit_transform_dist.model_selection--model_selectionpy" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        model_selection.py
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#unit_transform_dist.model_selection.auto_select_distribution" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        auto_select_distribution
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="auto_select_distribution">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#unit_transform_dist.model_selection.auto_select_distribution--parameters" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Parameters
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#unit_transform_dist.model_selection.auto_select_distribution--returns" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Returns
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#unit_transform_dist.model_selection.best_model" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        best_model
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#unit_transform_dist.model_selection.fit_all" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        fit_all
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#extras" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Extras
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Extras">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#unit_transform_dist.extras" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        extras
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="extras">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#unit_transform_dist.extras.fit_moments" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        fit_moments
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#unit_transform_dist.extras.profile_likelihood_ci" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        profile_likelihood_ci
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#bayes" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Bayes
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Bayes">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#unit_transform_dist.bayes" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        bayes
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="bayes">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#unit_transform_dist.bayes--bayespy" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        bayes.py
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#unit_transform_dist.bayes.PriorSpec" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        PriorSpec
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="PriorSpec">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#unit_transform_dist.bayes.PriorSpec--example" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Example
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#unit_transform_dist.bayes.map_estimate" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        map_estimate
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#unit_transform_dist.bayes.metropolis_hastings" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        metropolis_hastings
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="metropolis_hastings">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#unit_transform_dist.bayes.metropolis_hastings--returns" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Returns
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#unit_transform_dist.bayes.posterior_summary" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        posterior_summary
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../references/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    References
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../changelog/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Changelog
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#core" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Core
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Core">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#unit_transform_dist.core" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        core
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="core">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#unit_transform_dist.core.UnitTransformDist" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        UnitTransformDist
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="UnitTransformDist">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#unit_transform_dist.core.UnitTransformDist--parameters" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Parameters
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#unit_transform_dist.core.UnitTransformDist.fit" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        fit
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#unit_transform_dist.core.fit_unit_transform" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        fit_unit_transform
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#unit_transform_dist.core.make_unit_transform" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        make_unit_transform
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#transformations" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Transformations
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Transformations">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#unit_transform_dist.transforms" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        transforms
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="transforms">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#unit_transform_dist.transforms--transformspy" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        transforms.py
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#unit_transform_dist.transforms.Transformation" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Transformation
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Transformation">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#unit_transform_dist.transforms.Transformation--attributes" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Attributes
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#unit_transform_dist.transforms.check_domain" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        check_domain
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#unit_transform_dist.transforms.detect_transformations" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        detect_transformations
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#unit_transform_dist.transforms.forward_transformation" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        forward_transformation
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#unit_transform_dist.transforms.get_transformation" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        get_transformation
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#unit_transform_dist.transforms.inverse_transformation" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        inverse_transformation
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#unit_transform_dist.transforms.register_transformation" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        register_transformation
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#unit_transform_dist.transforms.trans_list" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        trans_list
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="trans_list">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#unit_transform_dist.transforms.trans_list--returns" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Returns
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#model-selection" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Model selection
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Model selection">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#unit_transform_dist.model_selection" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        model_selection
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="model_selection">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#unit_transform_dist.model_selection--model_selectionpy" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        model_selection.py
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#unit_transform_dist.model_selection.auto_select_distribution" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        auto_select_distribution
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="auto_select_distribution">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#unit_transform_dist.model_selection.auto_select_distribution--parameters" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Parameters
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#unit_transform_dist.model_selection.auto_select_distribution--returns" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Returns
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#unit_transform_dist.model_selection.best_model" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        best_model
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#unit_transform_dist.model_selection.fit_all" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        fit_all
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#extras" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Extras
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Extras">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#unit_transform_dist.extras" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        extras
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="extras">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#unit_transform_dist.extras.fit_moments" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        fit_moments
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#unit_transform_dist.extras.profile_likelihood_ci" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        profile_likelihood_ci
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#bayes" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Bayes
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Bayes">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#unit_transform_dist.bayes" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        bayes
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="bayes">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#unit_transform_dist.bayes--bayespy" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        bayes.py
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#unit_transform_dist.bayes.PriorSpec" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        PriorSpec
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="PriorSpec">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#unit_transform_dist.bayes.PriorSpec--example" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Example
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#unit_transform_dist.bayes.map_estimate" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        map_estimate
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#unit_transform_dist.bayes.metropolis_hastings" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        metropolis_hastings
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="metropolis_hastings">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#unit_transform_dist.bayes.metropolis_hastings--returns" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Returns
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#unit_transform_dist.bayes.posterior_summary" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        posterior_summary
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+  
+  
+
+
+<h1 id="api-reference">API reference<a class="headerlink" href="#api-reference" title="Permanent link">&para;</a></h1>
+<h2 id="core">Core<a class="headerlink" href="#core" title="Permanent link">&para;</a></h2>
+
+
+<div class="doc doc-object doc-module">
+
+
+
+<h3 id="unit_transform_dist.core" class="doc doc-heading">
+            <code>unit_transform_dist.core</code>
+
+
+<a href="#unit_transform_dist.core" class="headerlink" title="Permanent link">&para;</a></h3>
+
+    <div class="doc doc-contents first">
+
+
+
+
+
+
+
+
+
+
+<div class="doc doc-children">
+
+
+
+
+
+
+
+
+
+<div class="doc doc-object doc-class">
+
+
+
+<h4 id="unit_transform_dist.core.UnitTransformDist" class="doc doc-heading">
+            <code>UnitTransformDist</code>
+
+
+<a href="#unit_transform_dist.core.UnitTransformDist" class="headerlink" title="Permanent link">&para;</a></h4>
+
+
+    <div class="doc doc-contents ">
+            <p class="doc doc-class-bases">
+              Bases: <code><span title="scipy.stats.rv_continuous">rv_continuous</span></code></p>
+
+
+
+        <p>Distribution of <code>Y = g(X)</code> on (0, 1) for a baseline <code>X</code>.</p>
+<h6 id="unit_transform_dist.core.UnitTransformDist--parameters">Parameters<a class="headerlink" href="#unit_transform_dist.core.UnitTransformDist--parameters" title="Permanent link">&para;</a></h6>
+<p>base_dist : scipy.stats continuous distribution
+    Baseline distribution of <code>X</code>.
+base_shape_params, base_loc, base_scale
+    Parameters of the baseline.
+transform : str or Transformation, default 'unit'
+    The map <code>g</code>; see :func:<code>trans_list</code>. <code>'unit'</code> is
+    <code>Y = 1/(1 + X)</code>.</p>
+
+
+
+
+
+
+
+
+
+
+
+<div class="doc doc-children">
+
+
+
+
+
+
+
+
+
+
+<div class="doc doc-object doc-function">
+
+
+<h5 id="unit_transform_dist.core.UnitTransformDist.fit" class="doc doc-heading">
+            <code class="highlight language-python"><span class="n">fit</span><span class="p">(</span><span class="n">data</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">)</span></code>
+
+<a href="#unit_transform_dist.core.UnitTransformDist.fit" class="headerlink" title="Permanent link">&para;</a></h5>
+
+
+    <div class="doc doc-contents ">
+
+        <p>Fit the baseline to <code>X = g^{-1}(Y)</code> by maximum likelihood.</p>
+<p>For transformations defined on (0, inf) (<code>unit</code>, <code>rational</code>,
+<code>exponential</code>, <code>tanh</code>) the baseline location is fixed at 0 by
+default (<code>floc=0</code>), since a free location could push <code>X</code> below 0
+and the support of <code>Y</code> outside (0, 1); pass <code>floc=None</code> to
+estimate it freely. For real-line transformations the location is
+free by default.</p>
+
+
+    </div>
+
+</div>
+
+
+
+  </div>
+
+    </div>
+
+</div>
+
+
+<div class="doc doc-object doc-function">
+
+
+<h4 id="unit_transform_dist.core.fit_unit_transform" class="doc doc-heading">
+            <code class="highlight language-python"><span class="n">fit_unit_transform</span><span class="p">(</span><span class="n">data</span><span class="p">,</span> <span class="n">base_dist_name</span><span class="p">,</span> <span class="n">transform</span><span class="o">=</span><span class="s1">'unit'</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">)</span></code>
+
+<a href="#unit_transform_dist.core.fit_unit_transform" class="headerlink" title="Permanent link">&para;</a></h4>
+
+
+    <div class="doc doc-contents ">
+
+        <p>Fit <code>Y = g(X)</code> with <code>X ~ scipy.stats.&lt;base_dist_name&gt;</code> by maximum likelihood.</p>
+
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h4 id="unit_transform_dist.core.make_unit_transform" class="doc doc-heading">
+            <code class="highlight language-python"><span class="n">make_unit_transform</span><span class="p">(</span><span class="n">base_dist_name</span><span class="p">,</span> <span class="n">base_shape_params</span><span class="o">=</span><span class="p">(),</span> <span class="n">base_loc</span><span class="o">=</span><span class="mf">0.0</span><span class="p">,</span> <span class="n">base_scale</span><span class="o">=</span><span class="mf">1.0</span><span class="p">,</span> <span class="n">transform</span><span class="o">=</span><span class="s1">'unit'</span><span class="p">)</span></code>
+
+<a href="#unit_transform_dist.core.make_unit_transform" class="headerlink" title="Permanent link">&para;</a></h4>
+
+
+    <div class="doc doc-contents ">
+
+        <p>Build the distribution of <code>Y = g(X)</code> for <code>X ~ scipy.stats.&lt;base_dist_name&gt;</code>.</p>
+
+
+    </div>
+
+</div>
+
+
+
+  </div>
+
+    </div>
+
+</div><h2 id="transformations">Transformations<a class="headerlink" href="#transformations" title="Permanent link">&para;</a></h2>
+
+
+<div class="doc doc-object doc-module">
+
+
+
+<h3 id="unit_transform_dist.transforms" class="doc doc-heading">
+            <code>unit_transform_dist.transforms</code>
+
+
+<a href="#unit_transform_dist.transforms" class="headerlink" title="Permanent link">&para;</a></h3>
+
+    <div class="doc doc-contents first">
+
+        <h4 id="unit_transform_dist.transforms--transformspy">transforms.py<a class="headerlink" href="#unit_transform_dist.transforms--transformspy" title="Permanent link">&para;</a></h4>
+<p>Registry of monotone transformations <code>Y = g(X)</code> that map a baseline random
+variable <code>X</code> into the unit interval (0, 1).</p>
+<p>The density, distribution and quantile functions of <code>Y</code> follow from those
+of <code>X</code>:</p>
+<ul>
+<li><code>f_Y(y) = f_X(g^{-1}(y)) |d g^{-1}(y) / dy|</code></li>
+<li>increasing <code>g</code>: <code>F_Y(y) = F_X(g^{-1}(y))</code> and <code>Q_Y(p) = g(Q_X(p))</code></li>
+<li>decreasing <code>g</code>: <code>F_Y(y) = S_X(g^{-1}(y))</code> and <code>Q_Y(p) = g(Q_X(1 - p))</code></li>
+</ul>
+<p>Every transformation stores <code>log |d g^{-1}(y) / dy|</code> in a numerically
+stable closed form, so densities stay accurate near 0 and 1.</p>
+<p>The transformations <code>rational</code>, <code>exponential</code>, <code>logit</code>, <code>tanh</code>,
+<code>probit</code> and <code>cloglog</code> are those of the R package UnitTrans
+(https://cran.r-project.org/package=UnitTrans); <code>unit</code> is the original
+transform <code>Y = 1 / (1 + X)</code> of this package and remains the default.</p>
+
+
+
+
+
+
+
+
+
+
+<div class="doc doc-children">
+
+
+
+
+
+
+
+
+
+<div class="doc doc-object doc-class">
+
+
+
+<h4 id="unit_transform_dist.transforms.Transformation" class="doc doc-heading">
+            <code>Transformation</code>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-dataclass"><code>dataclass</code></small>
+  </span>
+
+<a href="#unit_transform_dist.transforms.Transformation" class="headerlink" title="Permanent link">&para;</a></h4>
+
+
+    <div class="doc doc-contents ">
+
+
+
+        <p>A monotone map <code>g</code> from the baseline scale into (0, 1).</p>
+<h6 id="unit_transform_dist.transforms.Transformation--attributes">Attributes<a class="headerlink" href="#unit_transform_dist.transforms.Transformation--attributes" title="Permanent link">&para;</a></h6>
+<p>name : str
+    Registry key.
+formula, inverse : str
+    Human-readable forward and inverse formulas.
+domain : {'nonneg', 'positive', 'real'}
+    Support the baseline variable must lie in.
+decreasing : bool
+    Whether <code>g</code> is decreasing.
+g, ginv, logjac : callable
+    Forward map, inverse map and <code>log |d g^{-1}(y) / dy|</code>.</p>
+
+
+
+
+
+
+
+
+
+
+
+<div class="doc doc-children">
+
+
+
+
+
+
+
+
+
+
+
+
+  </div>
+
+    </div>
+
+</div>
+
+
+<div class="doc doc-object doc-function">
+
+
+<h4 id="unit_transform_dist.transforms.check_domain" class="doc doc-heading">
+            <code class="highlight language-python"><span class="n">check_domain</span><span class="p">(</span><span class="n">base_dist</span><span class="p">,</span> <span class="n">trans</span><span class="o">=</span><span class="s1">'unit'</span><span class="p">,</span> <span class="n">shape_params</span><span class="o">=</span><span class="p">(),</span> <span class="n">loc</span><span class="o">=</span><span class="mf">0.0</span><span class="p">,</span> <span class="n">scale</span><span class="o">=</span><span class="mf">1.0</span><span class="p">)</span></code>
+
+<a href="#unit_transform_dist.transforms.check_domain" class="headerlink" title="Permanent link">&para;</a></h4>
+
+
+    <div class="doc doc-contents ">
+
+        <p>Whether the baseline puts all its probability inside the domain of
+<code>trans</code>.</p>
+<p>Distributions on the real line need a <code>real</code>-domain transformation
+(<code>logit</code>, <code>probit</code>, <code>cloglog</code>); distributions on (0, inf) work
+with every transformation.</p>
+
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h4 id="unit_transform_dist.transforms.detect_transformations" class="doc doc-heading">
+            <code class="highlight language-python"><span class="n">detect_transformations</span><span class="p">(</span><span class="n">base_dist</span><span class="p">,</span> <span class="n">shape_params</span><span class="o">=</span><span class="p">(),</span> <span class="n">loc</span><span class="o">=</span><span class="mf">0.0</span><span class="p">,</span> <span class="n">scale</span><span class="o">=</span><span class="mf">1.0</span><span class="p">)</span></code>
+
+<a href="#unit_transform_dist.transforms.detect_transformations" class="headerlink" title="Permanent link">&para;</a></h4>
+
+
+    <div class="doc doc-contents ">
+
+        <p>Names of the transformations admissible for a baseline distribution.</p>
+
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h4 id="unit_transform_dist.transforms.forward_transformation" class="doc doc-heading">
+            <code class="highlight language-python"><span class="n">forward_transformation</span><span class="p">(</span><span class="n">x</span><span class="p">,</span> <span class="n">trans</span><span class="o">=</span><span class="s1">'unit'</span><span class="p">)</span></code>
+
+<a href="#unit_transform_dist.transforms.forward_transformation" class="headerlink" title="Permanent link">&para;</a></h4>
+
+
+    <div class="doc doc-contents ">
+
+        <p>Map baseline values <code>x</code> into (0, 1).</p>
+
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h4 id="unit_transform_dist.transforms.get_transformation" class="doc doc-heading">
+            <code class="highlight language-python"><span class="n">get_transformation</span><span class="p">(</span><span class="n">name</span><span class="p">)</span></code>
+
+<a href="#unit_transform_dist.transforms.get_transformation" class="headerlink" title="Permanent link">&para;</a></h4>
+
+
+    <div class="doc doc-contents ">
+
+        <p>Return the transformation called <code>name</code> (or <code>name</code> itself if it is
+already a :class:<code>Transformation</code>).</p>
+
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h4 id="unit_transform_dist.transforms.inverse_transformation" class="doc doc-heading">
+            <code class="highlight language-python"><span class="n">inverse_transformation</span><span class="p">(</span><span class="n">y</span><span class="p">,</span> <span class="n">trans</span><span class="o">=</span><span class="s1">'unit'</span><span class="p">)</span></code>
+
+<a href="#unit_transform_dist.transforms.inverse_transformation" class="headerlink" title="Permanent link">&para;</a></h4>
+
+
+    <div class="doc doc-contents ">
+
+        <p>Map values <code>y</code> in (0, 1) back to the baseline scale.</p>
+
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h4 id="unit_transform_dist.transforms.register_transformation" class="doc doc-heading">
+            <code class="highlight language-python"><span class="n">register_transformation</span><span class="p">(</span><span class="n">trans</span><span class="p">,</span> <span class="n">overwrite</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span></code>
+
+<a href="#unit_transform_dist.transforms.register_transformation" class="headerlink" title="Permanent link">&para;</a></h4>
+
+
+    <div class="doc doc-contents ">
+
+        <p>Add a user-defined transformation to the registry.</p>
+
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h4 id="unit_transform_dist.transforms.trans_list" class="doc doc-heading">
+            <code class="highlight language-python"><span class="n">trans_list</span><span class="p">()</span></code>
+
+<a href="#unit_transform_dist.transforms.trans_list" class="headerlink" title="Permanent link">&para;</a></h4>
+
+
+    <div class="doc doc-contents ">
+
+        <p>List the available transformations.</p>
+<h6 id="unit_transform_dist.transforms.trans_list--returns">Returns<a class="headerlink" href="#unit_transform_dist.transforms.trans_list--returns" title="Permanent link">&para;</a></h6>
+<p>list of dict
+    One dict per transformation with keys <code>name</code>, <code>forward</code>,
+    <code>inverse</code>, <code>domain</code> and <code>decreasing</code>.</p>
+
+
+    </div>
+
+</div>
+
+
+
+  </div>
+
+    </div>
+
+</div><h2 id="model-selection">Model selection<a class="headerlink" href="#model-selection" title="Permanent link">&para;</a></h2>
+
+
+<div class="doc doc-object doc-module">
+
+
+
+<h3 id="unit_transform_dist.model_selection" class="doc doc-heading">
+            <code>unit_transform_dist.model_selection</code>
+
+
+<a href="#unit_transform_dist.model_selection" class="headerlink" title="Permanent link">&para;</a></h3>
+
+    <div class="doc doc-contents first">
+
+        <h4 id="unit_transform_dist.model_selection--model_selectionpy">model_selection.py<a class="headerlink" href="#unit_transform_dist.model_selection--model_selectionpy" title="Permanent link">&para;</a></h4>
+<p>Automatic selection of the best-fitting base distribution for a given
+(0,1) sample: fits every candidate distribution (from the package registry,
+or a user-supplied list) via MLE and ranks them by AIC/BIC/log-likelihood.</p>
+
+
+
+
+
+
+
+
+
+
+<div class="doc doc-children">
+
+
+
+
+
+
+
+
+
+
+<div class="doc doc-object doc-function">
+
+
+<h4 id="unit_transform_dist.model_selection.auto_select_distribution" class="doc doc-heading">
+            <code class="highlight language-python"><span class="n">auto_select_distribution</span><span class="p">(</span><span class="n">data</span><span class="p">,</span> <span class="n">candidates</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">criterion</span><span class="o">=</span><span class="s1">'aic'</span><span class="p">,</span> <span class="n">top_n</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">transforms</span><span class="o">=</span><span class="s1">'unit'</span><span class="p">,</span> <span class="n">include_slow</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span></code>
+
+<a href="#unit_transform_dist.model_selection.auto_select_distribution" class="headerlink" title="Permanent link">&para;</a></h4>
+
+
+    <div class="doc doc-contents ">
+
+        <p>Fit every candidate (baseline, transformation) pair to <code>data</code> by maximum
+likelihood and rank the results by an information criterion.</p>
+<h6 id="unit_transform_dist.model_selection.auto_select_distribution--parameters">Parameters<a class="headerlink" href="#unit_transform_dist.model_selection.auto_select_distribution--parameters" title="Permanent link">&para;</a></h6>
+<p>data : array_like
+    Observations in (0,1).
+candidates : list of str, optional
+    Names of scipy.stats baseline distributions to try. Defaults to every
+    family admissible for each transformation: (0, inf) families for
+    'unit', 'rational', 'exponential' and 'tanh', and also real-line
+    families for 'logit', 'probit' and 'cloglog'.
+criterion : {'aic', 'bic', 'loglik'}, default 'aic'
+    Ranking criterion (ascending for aic/bic, descending for loglik).
+top_n : int, optional
+    If given, only return the top N results.
+transforms : str, list of str or 'all', default 'unit'
+    Transformations to try (see :func:<code>trans_list</code>).
+include_slow : bool, default False
+    Also try families whose fit takes minutes (e.g. studentized_range).</p>
+<h6 id="unit_transform_dist.model_selection.auto_select_distribution--returns">Returns<a class="headerlink" href="#unit_transform_dist.model_selection.auto_select_distribution--returns" title="Permanent link">&para;</a></h6>
+<p>results : list of dict
+    Each dict has keys: 'name', 'transform', 'dist', 'n_params', 'aic',
+    'bic', 'loglik', 'ks_stat', 'ks_pvalue'. Sorted best-first.</p>
+
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h4 id="unit_transform_dist.model_selection.best_model" class="doc doc-heading">
+            <code class="highlight language-python"><span class="n">best_model</span><span class="p">(</span><span class="n">data</span><span class="p">,</span> <span class="n">dists</span><span class="o">=</span><span class="p">(</span><span class="s1">'gamma'</span><span class="p">,</span> <span class="s1">'weibull_min'</span><span class="p">,</span> <span class="s1">'lognorm'</span><span class="p">,</span> <span class="s1">'expon'</span><span class="p">),</span> <span class="n">transforms</span><span class="o">=</span><span class="s1">'all'</span><span class="p">,</span> <span class="n">criterion</span><span class="o">=</span><span class="s1">'aic'</span><span class="p">)</span></code>
+
+<a href="#unit_transform_dist.model_selection.best_model" class="headerlink" title="Permanent link">&para;</a></h4>
+
+
+    <div class="doc doc-contents ">
+
+        <p>The best (baseline, transformation) pair by <code>criterion</code>: a fitted
+UnitTransformDist, with the full ranking in its <code>ranking</code> attribute.</p>
+
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h4 id="unit_transform_dist.model_selection.fit_all" class="doc doc-heading">
+            <code class="highlight language-python"><span class="n">fit_all</span><span class="p">(</span><span class="n">data</span><span class="p">,</span> <span class="n">dists</span><span class="o">=</span><span class="p">(</span><span class="s1">'gamma'</span><span class="p">,</span> <span class="s1">'weibull_min'</span><span class="p">,</span> <span class="s1">'lognorm'</span><span class="p">,</span> <span class="s1">'expon'</span><span class="p">),</span> <span class="n">transforms</span><span class="o">=</span><span class="s1">'all'</span><span class="p">,</span> <span class="n">criterion</span><span class="o">=</span><span class="s1">'aic'</span><span class="p">)</span></code>
+
+<a href="#unit_transform_dist.model_selection.fit_all" class="headerlink" title="Permanent link">&para;</a></h4>
+
+
+    <div class="doc doc-contents ">
+
+        <p>Fit every admissible pair of baseline in <code>dists</code> and transformation in
+<code>transforms</code>, ranked best-first (the analogue of UnitTrans::fit_all).</p>
+
+
+    </div>
+
+</div>
+
+
+
+  </div>
+
+    </div>
+
+</div><h2 id="extras">Extras<a class="headerlink" href="#extras" title="Permanent link">&para;</a></h2>
+
+
+<div class="doc doc-object doc-module">
+
+
+
+<h3 id="unit_transform_dist.extras" class="doc doc-heading">
+            <code>unit_transform_dist.extras</code>
+
+
+<a href="#unit_transform_dist.extras" class="headerlink" title="Permanent link">&para;</a></h3>
+
+    <div class="doc doc-contents first">
+
+
+
+
+
+
+
+
+
+
+<div class="doc doc-children">
+
+
+
+
+
+
+
+
+
+
+<div class="doc doc-object doc-function">
+
+
+<h4 id="unit_transform_dist.extras.fit_moments" class="doc doc-heading">
+            <code class="highlight language-python"><span class="n">fit_moments</span><span class="p">(</span><span class="n">data</span><span class="p">,</span> <span class="n">base_dist_name</span><span class="p">,</span> <span class="n">transform</span><span class="o">=</span><span class="s1">'unit'</span><span class="p">)</span></code>
+
+<a href="#unit_transform_dist.extras.fit_moments" class="headerlink" title="Permanent link">&para;</a></h4>
+
+
+    <div class="doc doc-contents ">
+
+        <p>Fit using Method of Moments for supported distributions.
+Falls back to MLE if not supported.</p>
+
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h4 id="unit_transform_dist.extras.profile_likelihood_ci" class="doc doc-heading">
+            <code class="highlight language-python"><span class="n">profile_likelihood_ci</span><span class="p">(</span><span class="n">dist</span><span class="p">,</span> <span class="n">data</span><span class="p">,</span> <span class="n">param_index</span><span class="p">,</span> <span class="n">alpha</span><span class="o">=</span><span class="mf">0.05</span><span class="p">,</span> <span class="n">bounds</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">max_steps</span><span class="o">=</span><span class="mi">20</span><span class="p">)</span></code>
+
+<a href="#unit_transform_dist.extras.profile_likelihood_ci" class="headerlink" title="Permanent link">&para;</a></h4>
+
+
+    <div class="doc doc-contents ">
+
+        <p>Compute confidence interval for a parameter using profile likelihood.</p>
+
+
+    </div>
+
+</div>
+
+
+
+  </div>
+
+    </div>
+
+</div><h2 id="bayes">Bayes<a class="headerlink" href="#bayes" title="Permanent link">&para;</a></h2>
+
+
+<div class="doc doc-object doc-module">
+
+
+
+<h3 id="unit_transform_dist.bayes" class="doc doc-heading">
+            <code>unit_transform_dist.bayes</code>
+
+
+<a href="#unit_transform_dist.bayes" class="headerlink" title="Permanent link">&para;</a></h3>
+
+    <div class="doc doc-contents first">
+
+        <h4 id="unit_transform_dist.bayes--bayespy">bayes.py<a class="headerlink" href="#unit_transform_dist.bayes--bayespy" title="Permanent link">&para;</a></h4>
+<p>Lightweight Bayesian estimation for UnitTransformDist: MAP estimation and a
+random-walk Metropolis-Hastings sampler. No external MCMC dependency is
+required (only numpy/scipy), so this stays usable in restricted environments.</p>
+
+
+
+
+
+
+
+
+
+
+<div class="doc doc-children">
+
+
+
+
+
+
+
+
+
+<div class="doc doc-object doc-class">
+
+
+
+<h4 id="unit_transform_dist.bayes.PriorSpec" class="doc doc-heading">
+            <code>PriorSpec</code>
+
+
+<a href="#unit_transform_dist.bayes.PriorSpec" class="headerlink" title="Permanent link">&para;</a></h4>
+
+
+    <div class="doc doc-contents ">
+
+
+
+        <p>Simple container mapping parameter index -&gt; log-density function.</p>
+<h6 id="unit_transform_dist.bayes.PriorSpec--example">Example<a class="headerlink" href="#unit_transform_dist.bayes.PriorSpec--example" title="Permanent link">&para;</a></h6>
+<blockquote>
+<blockquote>
+<blockquote>
+<p>priors = PriorSpec()
+priors.add(0, lambda v: -0.5 * ((v - 1.0) / 2.0) ** 2)  # weak Normal(1, 2) prior on shape</p>
+</blockquote>
+</blockquote>
+</blockquote>
+
+
+
+
+
+
+
+
+
+
+
+<div class="doc doc-children">
+
+
+
+
+
+
+
+
+
+
+
+
+  </div>
+
+    </div>
+
+</div>
+
+
+<div class="doc doc-object doc-function">
+
+
+<h4 id="unit_transform_dist.bayes.map_estimate" class="doc doc-heading">
+            <code class="highlight language-python"><span class="n">map_estimate</span><span class="p">(</span><span class="n">data</span><span class="p">,</span> <span class="n">base_dist_name</span><span class="p">,</span> <span class="n">priors</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">x0</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">transform</span><span class="o">=</span><span class="s1">'unit'</span><span class="p">,</span> <span class="n">floc</span><span class="o">=</span><span class="s1">'auto'</span><span class="p">)</span></code>
+
+<a href="#unit_transform_dist.bayes.map_estimate" class="headerlink" title="Permanent link">&para;</a></h4>
+
+
+    <div class="doc doc-contents ">
+
+        <p>Maximum a posteriori estimate: like MLE, but maximises log-likelihood
+plus log-prior density. With <code>priors=None</code> this reduces to MLE.</p>
+<p>For (0, inf) transformations the baseline location is fixed at 0 by
+default; pass <code>floc=None</code> to estimate it, or a number to fix it there.</p>
+
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h4 id="unit_transform_dist.bayes.metropolis_hastings" class="doc doc-heading">
+            <code class="highlight language-python"><span class="n">metropolis_hastings</span><span class="p">(</span><span class="n">data</span><span class="p">,</span> <span class="n">base_dist_name</span><span class="p">,</span> <span class="n">n_samples</span><span class="o">=</span><span class="mi">5000</span><span class="p">,</span> <span class="n">burn_in</span><span class="o">=</span><span class="mi">1000</span><span class="p">,</span> <span class="n">proposal_scale</span><span class="o">=</span><span class="mf">0.05</span><span class="p">,</span> <span class="n">priors</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">x0</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">random_state</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">transform</span><span class="o">=</span><span class="s1">'unit'</span><span class="p">,</span> <span class="n">floc</span><span class="o">=</span><span class="s1">'auto'</span><span class="p">)</span></code>
+
+<a href="#unit_transform_dist.bayes.metropolis_hastings" class="headerlink" title="Permanent link">&para;</a></h4>
+
+
+    <div class="doc doc-contents ">
+
+        <p>Random-walk Metropolis-Hastings sampler over (shape_params..., loc, scale),
+working on a log-transformed scale for positivity-constrained parameters
+(all shape params and scale; loc is sampled on its natural scale).
+For (0, inf) transformations loc stays fixed at 0 by default
+(<code>floc=None</code> samples it too).</p>
+<h6 id="unit_transform_dist.bayes.metropolis_hastings--returns">Returns<a class="headerlink" href="#unit_transform_dist.bayes.metropolis_hastings--returns" title="Permanent link">&para;</a></h6>
+<p>dict with keys:
+    'samples' : ndarray (n_samples, n_params) post burn-in
+    'acceptance_rate' : float
+    'param_names' : list of str</p>
+
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h4 id="unit_transform_dist.bayes.posterior_summary" class="doc doc-heading">
+            <code class="highlight language-python"><span class="n">posterior_summary</span><span class="p">(</span><span class="n">mcmc_result</span><span class="p">,</span> <span class="n">alpha</span><span class="o">=</span><span class="mf">0.05</span><span class="p">)</span></code>
+
+<a href="#unit_transform_dist.bayes.posterior_summary" class="headerlink" title="Permanent link">&para;</a></h4>
+
+
+    <div class="doc doc-contents ">
+
+        <p>Return {param: (mean, lower, upper)} credible intervals from MCMC samples.</p>
+
+
+    </div>
+
+</div>
+
+
+
+  </div>
+
+    </div>
+
+</div>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Back to top
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+    <div class="md-copyright__highlight">
+      Copyright &copy; 2026 M. Yamen AL-Mohamad, Ali Akbar Heydari, Hossein Jabbari Khamnei – MIT License
+    </div>
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "..", "features": ["navigation.sections", "navigation.top", "content.code.copy", "search.highlight"], "search": "../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+        <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+      
+    
+  </body>
+</html>
