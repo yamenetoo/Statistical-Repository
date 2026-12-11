@@ -3,6 +3,13 @@
 All notable changes to this project are documented here.
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
+## [0.4.1] - 2026-12-11
+
+### Added
+- Documentation site (MkDocs Material): https://yamenetoo.github.io/Statistical-Repository/
+### Changed
+- PyPI summary updated to describe all seven transformations.
+
 ## [0.4.0] - 2026-12-11
 
 ### Added

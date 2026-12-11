@@ -1,0 +1,20 @@
+name: unit_transform_dist docs
+on:
+  push:
+    branches: [main]
+    paths: ["UnitI Python/docs/**", "UnitI Python/mkdocs.yml", "UnitI Python/src/**", ".github/workflows/unit-transform-dist-docs.yml"]
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: "UnitI Python"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      - run: pip install "mkdocs<2" mkdocs-material "mkdocstrings[python]" -e .
+      - run: mkdocs gh-deploy --force

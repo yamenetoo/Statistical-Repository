@@ -7,14 +7,14 @@
 [![Tests](https://github.com/yamenetoo/Statistical-Repository/actions/workflows/unit-transform-dist-ci.yml/badge.svg)](https://github.com/yamenetoo/Statistical-Repository/actions/workflows/unit-transform-dist-ci.yml)
 [![Python](https://img.shields.io/badge/python-3.10%20%7C%203.11%20%7C%203.12%20%7C%203.13-blue.svg)](https://github.com/yamenetoo/Statistical-Repository/blob/main/UnitI%20Python/pyproject.toml)
 [![PyPI](https://img.shields.io/pypi/v/unit_transform_dist.svg)](https://pypi.org/project/unit_transform_dist/)
-[![Version](https://img.shields.io/badge/version-0.4.0-orange.svg)](https://github.com/yamenetoo/Statistical-Repository/blob/main/UnitI%20Python/CHANGELOG.md)
+[![Version](https://img.shields.io/badge/version-0.4.1-orange.svg)](https://github.com/yamenetoo/Statistical-Repository/blob/main/UnitI%20Python/CHANGELOG.md)
 [![License: MIT](https://img.shields.io/badge/license-MIT-green.svg)](https://github.com/yamenetoo/Statistical-Repository/blob/main/UnitI%20Python/LICENSE)
 
 [Transformations](#transformations) ·
 [Example](#example) ·
 [Model selection](#choosing-a-baseline-and-a-transformation) ·
-[Tutorial](https://github.com/yamenetoo/Statistical-Repository/blob/main/UnitI%20Python/docs/tutorial.rst) ·
-[API reference](https://github.com/yamenetoo/Statistical-Repository/blob/main/UnitI%20Python/docs/api.rst) ·
+[Documentation](https://yamenetoo.github.io/Statistical-Repository/) ·
+[API reference](https://yamenetoo.github.io/Statistical-Repository/api/) ·
 [Changelog](https://github.com/yamenetoo/Statistical-Repository/blob/main/UnitI%20Python/CHANGELOG.md)
 
 </div>
@@ -182,7 +182,7 @@ If you use `unit_transform_dist` in published work, please cite it:
   author  = {AL-Mohamad, M. Yamen and Heydari, Ali Akbar and Jabbari Khamnei, Hossein},
   title   = {unit\_transform\_dist: Probability distributions on (0,1) from transformed baselines},
   year    = {2026},
-  version = {0.4.0},
+  version = {0.4.1},
   url     = {https://github.com/yamenetoo/Statistical-Repository/tree/main/UnitI%20Python}
 }
 ```
