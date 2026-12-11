@@ -6,8 +6,8 @@ requests over large ones.
 ## Development setup
 
 ```bash
-git clone https://github.com/yamenetoo/unit_transform_dist.git
-cd unit_transform_dist
+git clone https://github.com/yamenetoo/Statistical-Repository.git
+cd "Statistical-Repository/UnitI Python"
 pip install -e ".[dev]"
 ```
 

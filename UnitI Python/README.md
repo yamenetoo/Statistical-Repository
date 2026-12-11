@@ -3,7 +3,7 @@
 **A scipy‑style package for probability distributions on (0,1) via the unit transform**  
 `Y = 1 / (1 + X)`,   `X > 0`
 
-[![CI](https://github.com/yamenetoo/unit_transform_dist/actions/workflows/ci.yml/badge.svg)](https://github.com/yamenetoo/unit_transform_dist/actions)
+[![CI](https://github.com/yamenetoo/Statistical-Repository/actions/workflows/unit-transform-dist-ci.yml/badge.svg)](https://github.com/yamenetoo/Statistical-Repository/actions/workflows/unit-transform-dist-ci.yml)
 [![PyPI version](https://badge.fury.io/py/unit_transform_dist.svg)](https://badge.fury.io/py/unit_transform_dist)
 [![Python versions](https://img.shields.io/pypi/pyversions/unit_transform_dist.svg)](https://pypi.org/project/unit_transform_dist/)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
@@ -39,7 +39,7 @@ Additionally, the package includes **advanced statistical tools**:
 - **Diagnostics**: Pearson, Cox-Snell, and randomised quantile residuals; Cook's-distance-like influence
 - Publication‑ready plotting (PDF, CDF, SF, Q‑Q, P‑P)
 - A registry of all 50+ positive‑support distributions from `scipy.stats`
-- Fully typed (`py.typed`), tested (pytest, 49+ tests), and packaged with a standard `src/` layout
+- Fully typed (`py.typed`), tested (pytest, 54 tests), and packaged with a standard `src/` layout
 
 ---
 
@@ -52,9 +52,7 @@ pip install unit_transform_dist
 For the latest development version:
 
 ```bash
-git clone https://github.com/yamenetoo/unit_transform_dist.git
-cd unit_transform_dist
-pip install -e .
+pip install "git+https://github.com/yamenetoo/Statistical-Repository.git#subdirectory=UnitI Python"
 ```
 
 ---
@@ -129,6 +127,9 @@ data = dist.rvs(size=500)
 fitted = fit_unit_transform(data, "gamma")
 print(fitted.base_shape_params)  # estimated shape
 ```
+
+The base location is fixed at 0 by default (`floc=0`), because the unit
+transform assumes `X > 0`. Pass `floc=None` to estimate it freely.
 
 ### 4. Model Selection & Goodness‑of‑fit
 
@@ -331,7 +332,7 @@ AD statistic: 0.2013
 
 ## Documentation
 
-Full API documentation is available at [Read the Docs](https://unit-transform-dist.readthedocs.io/) (coming soon).  
+The API reference and a tutorial are in the [`docs/`](https://github.com/yamenetoo/Statistical-Repository/tree/main/UnitI%20Python/docs) folder (Sphinx sources).  
 For now, consult the docstrings:
 
 ```python
@@ -360,7 +361,7 @@ If you use `unit_transform_dist` in your research, please cite:
   author = {AL Mohamad, Mohamad Yamen and Heydari, Ali Akbar and Jabbari Khamnei, Hossein},
   title = {unit_transform_dist: Probability distributions on (0,1) via the unit transform},
   year = {2026},
-  url = {https://github.com/yamenetoo/unit_transform_dist}
+  url = {https://github.com/yamenetoo/Statistical-Repository/tree/main/UnitI%20Python}
 }
 ```
 
@@ -374,7 +375,7 @@ This project is licensed under the **MIT License** – see the [LICENSE](LICENSE
 
 ## Contributing
 
-Contributions are welcome! Please open an issue or submit a pull request on [GitHub](https://github.com/yamenetoo/unit_transform_dist).
+Contributions are welcome! Please open an issue or submit a pull request on [GitHub](https://github.com/yamenetoo/Statistical-Repository).
 
 ---
 

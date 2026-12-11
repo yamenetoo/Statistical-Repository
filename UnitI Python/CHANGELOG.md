@@ -3,6 +3,28 @@
 All notable changes to this project are documented here.
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
+## [0.3.1] - 2026-12-11
+
+### Changed
+- Maximum-likelihood fitting now fixes the base location at 0 by default
+  (`floc=0`), since the unit transform assumes `X > 0`. A freely estimated
+  location could be negative and push the support of `Y` outside (0, 1).
+  Pass `floc=None` to restore the old behaviour.
+
+### Fixed
+- `LICENSE` file was empty; it now holds the full MIT licence text.
+- Project URLs pointed to a repository and a Read the Docs site that did not
+  exist; they now point to the package folder in
+  `github.com/yamenetoo/Statistical-Repository` (`UnitI Python/`).
+- Build requirement raised to `setuptools>=77`, which the SPDX
+  `license = "MIT"` field needs.
+
+### Added
+- CI and publishing workflows moved to the repository root, where GitHub runs
+  them (the old `ci.yml` inside the package folder never ran). Publishing to
+  PyPI runs when a `unit_transform_dist-v*` tag is pushed (trusted publishing).
+- Tests for the default location constraint (`tests/test_fit_loc.py`).
+
 ## [0.3.0] - 2026-08-04
 
 ### Added

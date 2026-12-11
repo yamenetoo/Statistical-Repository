@@ -1,14 +1,15 @@
 [build-system]
-requires = ["setuptools>=61.0", "wheel"]
+requires = ["setuptools>=77", "wheel"]
 build-backend = "setuptools.build_meta"
 
 [project]
 name = "unit_transform_dist"
-version = "0.3.0"
+version = "0.3.1"
 description = "Probability distributions, regression, mixtures, and Bayesian tools on (0,1) via the unit transform Y = 1/(1+X)"
 readme = "README.md"
 requires-python = ">=3.9"
 license = "MIT"
+license-files = ["LICENSE"]
 authors = [
     {name = "Mohamad Yamen AL Mohamad", email = "yamenmohamad@tabrizu.ac.ir"},
     {name = "Ali Akbar Heydari", email = "heydari@tabrizu.ac.ir"},
@@ -44,10 +45,11 @@ docs = ["sphinx", "sphinx-rtd-theme"]
 dev = ["pytest>=7.0", "pytest-cov", "sphinx", "build", "twine"]
 
 [project.urls]
-Homepage = "https://github.com/yamenetoo/unit_transform_dist"
-Repository = "https://github.com/yamenetoo/unit_transform_dist"
-Documentation = "https://unit-transform-dist.readthedocs.io/"
-"Bug Tracker" = "https://github.com/yamenetoo/unit_transform_dist/issues"
+Homepage = "https://github.com/yamenetoo/Statistical-Repository/tree/main/UnitI%20Python"
+Repository = "https://github.com/yamenetoo/Statistical-Repository"
+Documentation = "https://github.com/yamenetoo/Statistical-Repository/tree/main/UnitI%20Python/docs"
+Changelog = "https://github.com/yamenetoo/Statistical-Repository/blob/main/UnitI%20Python/CHANGELOG.md"
+"Bug Tracker" = "https://github.com/yamenetoo/Statistical-Repository/issues"
 
 [tool.setuptools.packages.find]
 where = ["src"]

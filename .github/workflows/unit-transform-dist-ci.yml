@@ -1,10 +1,16 @@
-name: CI
+name: unit_transform_dist CI
 
 on:
   push:
     branches: [main]
+    paths: ["UnitI Python/**", ".github/workflows/unit-transform-dist-ci.yml"]
   pull_request:
     branches: [main]
+    paths: ["UnitI Python/**", ".github/workflows/unit-transform-dist-ci.yml"]
+
+defaults:
+  run:
+    working-directory: "UnitI Python"
 
 jobs:
   test:
@@ -16,15 +22,11 @@ jobs:
         python-version: ["3.9", "3.10", "3.11", "3.12"]
     steps:
       - uses: actions/checkout@v4
-
-      - name: Set up Python ${{ matrix.python-version }}
-        uses: actions/setup-python@v5
+      - uses: actions/setup-python@v5
         with:
           python-version: ${{ matrix.python-version }}
-
       - name: Install package with test extras
         run: pip install -e ".[test]"
-
       - name: Run test suite
         run: pytest -v --cov=unit_transform_dist --cov-report=term-missing
 
@@ -36,13 +38,10 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.11"
-      - name: Install build tooling
-        run: pip install build twine
-      - name: Build sdist and wheel
-        run: python -m build
-      - name: Check distribution metadata
-        run: twine check dist/*
+      - run: pip install build twine
+      - run: python -m build
+      - run: twine check dist/*
       - uses: actions/upload-artifact@v4
         with:
-          name: dist
-          path: dist/
+          name: unit_transform_dist-dist
+          path: "UnitI Python/dist/"
