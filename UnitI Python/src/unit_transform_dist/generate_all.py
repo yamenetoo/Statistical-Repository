@@ -26,6 +26,39 @@ def get_positive_distributions():
     return sorted(names)
 
 
+def get_real_line_distributions():
+    """Returns the names of all continuous distributions in scipy.stats supported on
+    the whole real line (usable with the 'logit', 'probit' and 'cloglog' transforms)."""
+    names = []
+    for name in dir(stats):
+        obj = getattr(stats, name)
+        if isinstance(obj, stats.rv_continuous):
+            try:
+                a, b = obj.a, obj.b
+            except Exception:
+                continue
+            if a == -np.inf and b == np.inf:
+                names.append(name)
+    return sorted(names)
+
+
+#: Families left out of automatic searches by default: fitting them takes minutes.
+SLOW_DISTRIBUTIONS = ("studentized_range", "ncf", "levy_stable", "kappa4", "genhyperbolic",
+                      "norminvgauss", "jf_skew_t", "irwinhall", "dpareto_lognorm")
+
+
+def candidate_distributions(transform="unit", include_slow=False):
+    """Names of the scipy.stats families admissible for a transformation."""
+    from .transforms import get_transformation
+    tr = get_transformation(transform)
+    names = get_positive_distributions()
+    if tr.domain == "real":
+        names = sorted(set(names) | set(get_real_line_distributions()))
+    if not include_slow:
+        names = [n for n in names if n not in SLOW_DISTRIBUTIONS]
+    return names
+
+
 def build_all_unit_transforms(default_shape_value=1.0):
     """
     Builds a dictionary {dist_name: UnitTransformDist object} for all positive‑support

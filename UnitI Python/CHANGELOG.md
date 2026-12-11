@@ -3,6 +3,24 @@
 All notable changes to this project are documented here.
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
+## [0.4.0] - 2026-12-11
+
+### Added
+- Seven transformations from the R package UnitTrans: `unit`, `rational`,
+  `exponential`, `logit`, `tanh`, `probit`, `cloglog` (`transform=` argument).
+- Registry API: `trans_list`, `get_transformation`, `register_transformation`,
+  `forward_transformation`, `inverse_transformation`, `check_domain`,
+  `detect_transformations`.
+- `fit_all` and `best_model`; `auto_select_distribution` gained `transforms=`
+  and `include_slow=` (very slow families such as `studentized_range` and
+  `ncf` are skipped by default).
+- `transform=` and `floc=` in `map_estimate` / `metropolis_hastings`;
+  transform propagation in `bootstrap_ci`, `profile_likelihood_ci`, `fit_moments`.
+- Demo script `examples/make_demo.py`; README rewritten.
+
+### Fixed
+- Frozen distributions keep their attributes.
+
 ## [0.3.1] - 2026-12-11
 
 ### Changed
