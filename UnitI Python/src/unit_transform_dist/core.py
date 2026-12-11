@@ -73,10 +73,19 @@ class UnitTransformDist(rv_continuous):
         return 1.0 / (1.0 + x)
 
     def fit(self, data: npt.ArrayLike, **kwargs) -> Tuple[float, ...]:
+        """Fit the base distribution to X = 1/Y - 1 by maximum likelihood.
+
+        The unit transform assumes X > 0, so the base location is fixed at
+        0 by default (``floc=0``); a free location could push the support of
+        Y outside (0, 1). Pass ``floc=None`` to estimate it freely.
+        """
         data = np.asarray(data)
         if np.any((data <= 0) | (data >= 1)):
             raise ValueError("All data must be in the open interval (0,1).")
         x = 1.0 / data - 1.0
+        kwargs.setdefault("floc", 0.0)
+        if kwargs["floc"] is None:
+            del kwargs["floc"]
         if hasattr(self.base_dist, 'fit'):
             try:
                 return self.base_dist.fit(x, **kwargs)
@@ -89,6 +98,11 @@ class UnitTransformDist(rv_continuous):
         x0[-2] = 0.0
         x0[-1] = x_std
         bounds = [(1e-8, None)] * self.base_dist.numargs + [(None, None), (1e-8, None)]
+
+        floc = kwargs.get("floc")
+        if floc is not None:
+            x0[-2] = floc
+            bounds[-2] = (floc, floc)
 
         def neg_log_likelihood(params):
             shape_params = tuple(params[:-2])

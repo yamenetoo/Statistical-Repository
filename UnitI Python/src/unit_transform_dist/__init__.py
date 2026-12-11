@@ -49,4 +49,4 @@ __all__ = [
     "auto_select_distribution",
 ]
 
-__version__ = "0.3.0"
+__version__ = "0.3.1"
