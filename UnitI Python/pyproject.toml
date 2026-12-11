@@ -4,8 +4,8 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "unit_transform_dist"
-version = "0.4.0"
-description = "Probability distributions, regression, mixtures, and Bayesian tools on (0,1) via the unit transform Y = 1/(1+X)"
+version = "0.4.1"
+description = "Distributions on (0,1) from seven transformations of any scipy baseline: fitting, model selection, regression, mixtures and Bayesian tools"
 readme = "README.md"
 requires-python = ">=3.10"
 license = "MIT"
@@ -41,7 +41,7 @@ dependencies = [
 
 [project.optional-dependencies]
 test = ["pytest>=7.0", "pytest-cov"]
-docs = ["sphinx", "sphinx-rtd-theme"]
+docs = ["mkdocs>=1.6", "mkdocs-material", "mkdocstrings[python]"]
 dev = ["pytest>=7.0", "pytest-cov", "sphinx", "build", "twine"]
 
 [project.urls]

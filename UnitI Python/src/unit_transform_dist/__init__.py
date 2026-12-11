@@ -61,4 +61,4 @@ __all__ = [
     "auto_select_distribution", "fit_all", "best_model",
 ]
 
-__version__ = "0.4.0"
+__version__ = "0.4.1"

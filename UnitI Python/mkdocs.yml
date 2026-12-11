@@ -1,0 +1,46 @@
+site_name: unit_transform_dist
+site_description: Distributions on (0,1) built by transforming baseline distributions
+site_url: https://yamenetoo.github.io/Statistical-Repository/
+repo_url: https://github.com/yamenetoo/Statistical-Repository
+repo_name: yamenetoo/Statistical-Repository
+edit_uri: edit/main/UnitI%20Python/docs/
+copyright: Copyright &copy; 2026 M. Yamen AL-Mohamad, Ali Akbar Heydari, Hossein Jabbari Khamnei – MIT License
+theme:
+  name: material
+  features: [navigation.sections, navigation.top, content.code.copy, search.highlight]
+  palette:
+    - scheme: default
+      primary: indigo
+      toggle: {icon: material/weather-night, name: Dark mode}
+    - scheme: slate
+      primary: indigo
+      toggle: {icon: material/weather-sunny, name: Light mode}
+markdown_extensions:
+  - admonition
+  - tables
+  - toc: {permalink: true}
+  - pymdownx.arithmatex: {generic: true}
+  - pymdownx.highlight
+  - pymdownx.superfences
+extra_javascript:
+  - https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js
+plugins:
+  - search
+  - mkdocstrings:
+      handlers:
+        python:
+          paths: [src]
+          options: {show_source: false, heading_level: 3, docstring_style: google, show_root_heading: true}
+nav:
+  - Home: index.md
+  - Getting started: getting-started.md
+  - User guide:
+      - Transformations: transformations.md
+      - Fitting and model selection: fitting.md
+      - Inference (bootstrap, Bayes, censoring): inference.md
+      - Regression and mixtures: regression-mixtures.md
+      - Your own transformation: custom.md
+  - Theory: theory.md
+  - API reference: api.md
+  - References: references.md
+  - Changelog: changelog.md
