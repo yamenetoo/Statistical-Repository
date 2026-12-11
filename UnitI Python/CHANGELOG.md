@@ -18,6 +18,8 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
   `github.com/yamenetoo/Statistical-Repository` (`UnitI Python/`).
 - Build requirement raised to `setuptools>=77`, which the SPDX
   `license = "MIT"` field needs.
+- Minimum Python is now 3.10 (3.9 reached end of life in October 2025);
+  CI tests 3.10-3.13.
 
 ### Added
 - CI and publishing workflows moved to the repository root, where GitHub runs
