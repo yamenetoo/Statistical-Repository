@@ -623,3 +623,11 @@ yamenmohamad@tabrizu.ac.ir · ORCID [0009-0009-1665-7203](https://orcid.org/0009
 Co-authors on the various projects: **Ali Akbar Heydari** (heydari@tabrizu.ac.ir), **Hossein Jabbari Khamnei** (h_jabbari@tabrizu.ac.ir), Department of Statistics, University of Tabriz; **Abbas Parchami** (Shahid Bahonar University of Kerman) for the LR-fuzzy work.
 
 Each sub-project declares its own license (MIT for `bootqcc`, `KwLccharts`, `UnitTransformDist` and `UnitI Python`; GPL (≥ 3) for `StressSystems` and `BKwG`); check the folder before reuse.
+
+## Explore specialized statistical packages
+
+- [xgamma](https://github.com/yamenetoo/xgamma) — Probability distributions and estimation in Python and R.
+- [fuzzysample](https://github.com/yamenetoo/fuzzysample) — Simulation and inference for fuzzy numbers.
+- [neural-distribution-transformation](https://github.com/yamenetoo/neural-distribution-transformation) — Monotone neural quantile coupling.
+
+If these tools are useful in your work, consider starring the relevant repository and sharing reproducible feedback.
