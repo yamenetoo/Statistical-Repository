@@ -6,6 +6,39 @@ Each folder is **self-contained** (its own code, and in most cases its own READM
 
 ---
 
+## Find the right statistical software
+
+| Package | Language | Application |
+|---|---|---|
+| [unit_transform_dist](UnitI%20Python/) | Python | Unit-interval distributions, regression and inference |
+| [shapenovelty](shapenovelty/) | Python | Distribution shape distance, novelty and redundancy |
+| [unitTransformDist](UnitTransformDist/) | R | Unit-interval distributions and estimation |
+| [UnitTrans](UnitTrans/) | R | Transformed probability distributions |
+| [BKwG](BKwG/) | R | Beta Kumaraswamy-G distributions |
+| [StressSystems](StressSystems/) | R | Stress–strength reliability |
+| [bootqcc](bootqcc/) | R | Parametric bootstrap control charts |
+| [KwLccharts](KwLccharts/) | R | Kumaraswamy–Lindley control charts |
+| [FuzzyMFD](FuzzyMFD/) | R | Fuzzy membership functions and defuzzification |
+
+### Quick start
+
+Python (Git and Python 3.8+):
+
+```bash
+python -m pip install "git+https://github.com/yamenetoo/Statistical-Repository.git#subdirectory=shapenovelty"
+```
+
+R:
+
+```r
+install.packages("remotes")
+remotes::install_github("yamenetoo/Statistical-Repository", subdir = "StressSystems")
+```
+
+See each package README for examples, requirements, tests and licensing. If this software helps your research or teaching, consider starring the repository or citing the relevant work.
+
+---
+
 ## Table of contents
 
 1. [Repository map](#1-repository-map)
@@ -27,6 +60,7 @@ Each folder is **self-contained** (its own code, and in most cases its own READM
    - [3.14 StressSystems](#314-stresssystems-r-package)
    - [3.15 bootqcc](#315-bootqcc-r-package)
    - [3.16 FuzzyMFD](#316-fuzzymfd-r-package)
+   - [3.17 shapenovelty](#317-shapenovelty-python-package)
 4. [Getting started](#4-getting-started)
 5. [Requirements](#5-requirements)
 6. [Reproducibility notes](#6-reproducibility-notes)
@@ -486,6 +520,14 @@ remotes::install_github("yamenetoo/Statistical-Repository", subdir = "FuzzyMFD")
 ```
 
 See [`FuzzyMFD/README.md`](FuzzyMFD/README.md) and the worked-examples notebook [`FuzzyMFD/notebooks/FuzzyMFD_examples.ipynb`](FuzzyMFD/notebooks/FuzzyMFD_examples.ipynb) [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/yamenetoo/Statistical-Repository/blob/main/FuzzyMFD/notebooks/FuzzyMFD_examples.ipynb).
+
+---
+
+### 3.17 shapenovelty (Python package)
+
+Shape distance and novelty indices for univariate distribution families using standardized quantile functions. Includes directed novelty and generalisation measures, redundancy assessment and first-order novelty rates. Requires Python 3.8+, NumPy and SciPy. Indices depend on the comparison catalogue, parameter ranges and quantile grid; they are not measures of scientific merit.
+
+See the [package README](shapenovelty/README.md) for examples, paper reproduction scripts and citation information.
 
 ---
 
