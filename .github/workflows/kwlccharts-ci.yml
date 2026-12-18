@@ -1,0 +1,36 @@
+name: KwLccharts checks
+on:
+  push:
+    paths:
+      - 'KwLccharts/**'
+      - '.github/workflows/kwlccharts-ci.yml'
+  pull_request:
+    paths:
+      - 'KwLccharts/**'
+      - '.github/workflows/kwlccharts-ci.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  python:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install ./KwLccharts/inst/python
+      - run: python -m unittest discover -s KwLccharts/inst/python/tests -v
+      - run: kwlccharts all --profile smoke --out "${{ runner.temp }}/kwlc-smoke"
+  r:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: r-lib/actions/setup-r@v2
+        with:
+          r-version: release
+      - run: R CMD build KwLccharts
+      - run: R CMD check --no-manual KwLccharts_1.0.0.tar.gz
+      - run: |
+          cat KwLccharts.Rcheck/00check.log
+          if grep -Eq '^Status:.*([1-9][0-9]* ERROR|[1-9][0-9]* WARNING)' KwLccharts.Rcheck/00check.log; then exit 1; fi

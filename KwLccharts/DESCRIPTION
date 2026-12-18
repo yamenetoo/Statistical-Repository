@@ -1,12 +1,12 @@
 Package: KwLccharts
 Type: Package
 Title: Parametric Bootstrap Percentile Control Charts for the Kumaraswamy-Lindley Distribution
-Version: 0.1.0
-Date: 2026-08-05
+Version: 1.0.0
+Date: 2026-12-18
 Authors@R: person(given = "Mohamad Yamen", family = "Al-Mohamad",
-    email = "yamen@example.edu", role = c("aut", "cre"))
+    email = "yamenmohamad@tabrizu.ac.ir", role = c("aut", "cre"))
 Author: Mohamad Yamen Al-Mohamad
-Maintainer: Mohamad Yamen Al-Mohamad <yamen@example.edu>
+Maintainer: Mohamad Yamen Al-Mohamad <yamenmohamad@tabrizu.ac.ir>
 Description: Density, cumulative distribution, quantile (closed form via the
     Lambert W function) and random-generation functions for the
     Kumaraswamy-Lindley (KwL) distribution, together with maximum-likelihood
@@ -16,6 +16,9 @@ Description: Density, cumulative distribution, quantile (closed form via the
     Lindley-Geometric distribution, <doi:10.1371/journal.pone.0316449>,
     adapted here to the three-parameter Kumaraswamy-Lindley family obtained
     from the Kumaraswamy-G construction of Cordeiro and de Castro (2011).
+    Includes profile likelihood, shape-anchored estimation, symmetric rank
+    calibration, independent conditional ARL assessment and nested Phase I
+    bootstrap calibration, with a Python research engine in inst/python.
 License: MIT + file LICENSE
 Encoding: UTF-8
 LazyData: true
