@@ -88,7 +88,7 @@ ss_R3 <- function(lower, stress, upper, par_z = NULL, par_y = NULL, par_x = NULL
 #' @references Bhattacharyya, G. K. and Johnson, R. A. (1974). Estimation of
 #'   reliability in a multicomponent stress-strength model. \emph{Journal of
 #'   the American Statistical Association}.
-#'   \doi{10.2307/2286173}
+#'   \doi{10.1080/01621459.1974.10480238}
 #' @examples
 #' X <- ss_dist("toppleone", par = c(shape = 0.7))
 #' Y <- ss_dist("genrayleigh", par = c(shape = 1, rate = 2))
