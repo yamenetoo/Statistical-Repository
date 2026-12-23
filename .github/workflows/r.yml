@@ -35,10 +35,17 @@ jobs:
       - uses: r-lib/actions/setup-pandoc@v2
       - uses: r-lib/actions/setup-tinytex@v2
         if: matrix.os == 'ubuntu-latest' && matrix.r == 'release'
+      - name: Install HTML manual validation tools
+        if: matrix.os == 'ubuntu-latest' && matrix.r == 'release'
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y tidy
       - uses: r-lib/actions/setup-r-dependencies@v2
         with:
           working-directory: StressSystems
-          extra-packages: any::rcmdcheck
+          extra-packages: |
+            any::rcmdcheck
+            ${{ matrix.os == 'ubuntu-latest' && matrix.r == 'release' && 'any::V8' || '' }}
           needs: check
       - uses: r-lib/actions/check-r-package@v2
         with:

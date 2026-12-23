@@ -10,7 +10,18 @@ Revised initial submission of StressSystems, following the CRAN review email of 
 
 ## Test environments and R CMD check results
 
-Pending: record actual R versions, OS versions, and complete check results after CI and external checks finish. No zero-error or zero-warning claim is made here.
+Interim verified results for package source commit `053193e4288f519f8ecff9500ee116fa7f3c968b`, from [GitHub Actions run 51334688274](https://github.com/yamenetoo/Statistical-Repository/actions/runs/51334688274):
+
+| Environment | R | Errors | Warnings | Notes |
+| --- | --- | ---: | ---: | ---: |
+| Windows Server 2022 x64 | 4.6.2 | 0 | 0 | 0 |
+| Ubuntu 26.04.1 LTS x86_64 | 4.6.2 | 0 | 0 | 1 |
+| Ubuntu 26.04.1 LTS x86_64 | devel (4.7.0) | 0 | 0 | 0 |
+| macOS | release | pending | pending | pending |
+
+Linux release NOTE: HTML validation skipped because the `tidy` command was unavailable, and math rendering validation skipped because the `V8` package was unavailable. PDF manual generation, examples, tests and vignette rebuilding passed. The CI workflow now installs both missing validation tools for the full Linux release check. Await the rerun before recording final results.
+
+The preceding source revision passed macOS release (R 4.6.2, macOS Tahoe 26.7.3, aarch64) with Status: OK in [run 51330786177](https://github.com/yamenetoo/Statistical-Repository/actions/runs/51330786177); this is not a final check of the latest revision. No fresh win-builder results are claimed.
 
 ## Reviewer response
 
