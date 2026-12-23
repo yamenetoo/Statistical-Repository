@@ -10,18 +10,16 @@ Revised initial submission of StressSystems, following the CRAN review email of 
 
 ## Test environments and R CMD check results
 
-Interim verified results for package source commit `053193e4288f519f8ecff9500ee116fa7f3c968b`, from [GitHub Actions run 51334688274](https://github.com/yamenetoo/Statistical-Repository/actions/runs/51334688274):
+Verified on 2026-12-23 for source revision `5b7344ed04a22042b4fe8460d3936594f9148f78`. Both [pull request run 51335463328](https://github.com/yamenetoo/Statistical-Repository/actions/runs/51335463328) and [push run 51335448358](https://github.com/yamenetoo/Statistical-Repository/actions/runs/51335448358) completed successfully; all eight job logs report Status: OK.
 
 | Environment | R | Errors | Warnings | Notes |
 | --- | --- | ---: | ---: | ---: |
-| Windows Server 2022 x64 | 4.6.2 | 0 | 0 | 0 |
-| Ubuntu 26.04.1 LTS x86_64 | 4.6.2 | 0 | 0 | 1 |
-| Ubuntu 26.04.1 LTS x86_64 | devel (4.7.0) | 0 | 0 | 0 |
-| macOS | release | pending | pending | pending |
+| [Windows Server 2022 x64 (build 26100)](https://github.com/yamenetoo/Statistical-Repository/actions/runs/51335463328/job/158593132727) | 4.6.2 ucrt | 0 | 0 | 0 |
+| [Ubuntu 26.04.1 LTS x86_64](https://github.com/yamenetoo/Statistical-Repository/actions/runs/51335463328/job/158593132044) | 4.6.2 | 0 | 0 | 0 |
+| [Ubuntu 26.04.1 LTS x86_64](https://github.com/yamenetoo/Statistical-Repository/actions/runs/51335463328/job/158593132400) | devel (4.7.0) | 0 | 0 | 0 |
+| [macOS Tahoe 26.7.3 aarch64](https://github.com/yamenetoo/Statistical-Repository/actions/runs/51335463328/job/158593132674) | 4.6.2 | 0 | 0 | 0 |
 
-Linux release NOTE: HTML validation skipped because the `tidy` command was unavailable, and math rendering validation skipped because the `V8` package was unavailable. PDF manual generation, examples, tests and vignette rebuilding passed. The CI workflow now installs both missing validation tools for the full Linux release check. Await the rerun before recording final results.
-
-The preceding source revision passed macOS release (R 4.6.2, macOS Tahoe 26.7.3, aarch64) with Status: OK in [run 51330786177](https://github.com/yamenetoo/Statistical-Repository/actions/runs/51330786177); this is not a final check of the latest revision. No fresh win-builder results are claimed.
+All checks used --as-cran; Linux release included the manual, and the other three used --no-manual. The previous Linux HTML manual NOTE is resolved after installing tidy and V8 in CI. No fresh win-builder results are claimed.
 
 ## Reviewer response
 
@@ -40,7 +38,7 @@ The default core count is one. Explicitly seeded simulations use per-replication
 ## Before resubmission
 
 * CRAN review email: requested reference formatting corrected (2026-12-23).
-* Record CI and win-builder results and time the examples.
+* CI results recorded above; obtain fresh win-builder results and review example timings before submission.
 * Download the successful Linux release source artifact and verify its version.
 * Rebuild the PDF documentation in docs/ if it is to be distributed through GitHub.
 * Submit using the CRAN web form only after the remaining items are resolved.
