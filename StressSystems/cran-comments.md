@@ -1,33 +1,21 @@
-## Submission
+## Resubmission preparation
 
-This is the first submission of StressSystems.
+Proposed revision of the initial StressSystems 0.1.0 submission. This is not a claim that the CRAN review comments have been resolved: the full reviewer message has not yet been provided.
 
-StressSystems computes and estimates stress-strength reliability
-R = P(Y < X) for arbitrary pairs of continuous distributions, for single
-components and for multi-stress, three-variable, s-out-of-k and cascade
-systems, with several estimation methods, interval estimation for R and
-Monte Carlo tools.
+## Changes
 
-## Test environments
+* Added the published book identifier to DESCRIPTION and clarified the independence and distribution assumptions.
+* Improved support handling, parameter and simulation validation, and accounting for failed replications.
+* Added regression tests and a dedicated Windows, macOS and Linux check workflow.
 
-<!-- Update this section and the results below with the actual output
-     of the checks before submitting. -->
+## Test environments and R CMD check results
 
-* local: R release
-* win-builder: R-devel and R-release
-* R-hub: Linux, macOS, Windows
+Pending: record actual R versions, OS versions, and complete check results after CI and external checks finish. No zero-error or zero-warning claim is made here.
 
-## R CMD check results
+## Reviewer response
 
-0 errors | 0 warnings | 1 note
+Insert a point-by-point response to the actual CRAN email before uploading.
 
-* This is a new submission.
+## Notes
 
-## Notes for reviewers
-
-* Examples that run bootstrap, MCMC or larger Monte Carlo studies are wrapped
-  in \donttest{} because they take more than 5 seconds.
-* `ss_simulate()` sets the random seed only when the user passes `seed`
-  (default `NULL`), so results can be reproduced on request.
-* Parallel execution uses at most the number of cores given by the user
-  (default 1).
+The default core count is one. Explicitly seeded simulations use per-replication seeds for reproducibility across supported execution modes. Computationally intensive examples must be timed and checked before submission.

@@ -51,8 +51,7 @@ matrix of \code{(n_x, n_y)} pairs.}
 \item{seed}{Optional seed.}
 
 \item{cores}{Number of cores (forked processes; Linux and macOS only).
-With \code{cores > 1} the results are not exactly reproducible from
-\code{seed}; use \code{cores = 1} for reproducible studies.}
+An explicit \code{seed} assigns a reproducible seed to each replication.}
 
 \item{keep_raw}{Keep every replication in the result.}
 }

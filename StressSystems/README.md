@@ -3,7 +3,7 @@
 **Stress-strength reliability for any pair of continuous distributions — single components and multicomponent systems, with estimation, confidence intervals and Monte Carlo studies.**
 
 [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/yamenetoo/Statistical-Repository/blob/main/StressSystems/notebooks/StressSystems_examples.ipynb)
-![version](https://img.shields.io/badge/version-0.1.0-blue)
+![version](https://img.shields.io/badge/version-0.1.1-blue)
 ![license](https://img.shields.io/badge/license-GPL--3-green)
 
 **Documentation:** [vignette (PDF)](docs/StressSystems-vignette.pdf) · [reference manual (PDF)](docs/StressSystems-manual.pdf)
@@ -37,7 +37,7 @@ long as it exceeds the random stress $Y$ applied to it. Its reliability is
 $$R = P(Y < X) = \int F_Y(x)\, f_X(x)\, dx .$$
 
 Most software for this model is written for one specific pair of
-distributions. **StressSystems** works with **any** two continuous
+distributions. **StressSystems** works with compatible independent continuous
 distributions given by a density and a distribution function, and goes beyond
 the single-component case:
 
@@ -167,8 +167,7 @@ Each parameter has a range used by the estimators:
 | `c(a, b)` | $(a,b)$ | scaled logit |
 
 When not given, location-type names (`mean`, `mu`, `location`, …) are taken
-as real and all others as positive. The support is guessed from the density
-when `lower`/`upper` are not supplied; a message reports the guess. **Give the
+as real and all others as positive. When `lower`/`upper` are not supplied, available quantile endpoints are used first; otherwise a density-based heuristic is used. A message reports the inferred bounds. **Give the
 support explicitly for bounded supports other than $(0,1)$.**
 
 ---
@@ -327,7 +326,7 @@ sim$parameters
 - `n` is a vector (equal sample sizes) or a two-column matrix of
   `(n_x, n_y)` pairs.
 - `cores > 1` runs replications in parallel (Linux and macOS).
-- Failed replications are counted in `failed`, never stored as zeros.
+- Failed replications are counted in `failed`, never stored as zeros. Coverage and length are conditional on obtaining finite intervals. An explicit seed assigns per-replication seeds.
 
 **`$summary` columns:** `n_x`, `n_y`, `method`, `R` (true value), `mean`,
 `bias`, `mse`, `coverage`, `length` (average interval length), `failed`.
@@ -428,7 +427,7 @@ devtools::check()
             Systems for Arbitrary Distributions},
   author = {Mohamad Yamen {AL Mohamad} and Ali Akbar Heydari and Hossein {Jabbari Khamnei}},
   year   = {2026},
-  note   = {R package version 0.1.0},
+  note   = {R package version 0.1.1},
   url    = {https://github.com/yamenetoo/Statistical-Repository/tree/main/StressSystems}
 }
 ```

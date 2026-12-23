@@ -1,3 +1,11 @@
+# StressSystems 0.1.1
+
+* Prepare a revised initial CRAN submission (not yet submitted).
+* Add a book identifier to DESCRIPTION and clarify distribution requirements.
+* Improve support inference using available quantile functions, validate support bounds, and check supplied parameters.
+* Validate simulation inputs, preserve failed replications, and make explicitly seeded simulations reproducible across serial and forked execution.
+* Add regression tests and dedicated cross-platform CRAN-style CI.
+
 # StressSystems 0.1.0
 
 * First release.

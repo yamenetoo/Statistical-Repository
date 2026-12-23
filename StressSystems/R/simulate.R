@@ -19,8 +19,7 @@
 #' @param prior Log prior for \code{"bayes"}.
 #' @param seed Optional seed.
 #' @param cores Number of cores (forked processes; Linux and macOS only).
-#'   With \code{cores > 1} the results are not exactly reproducible from
-#'   \code{seed}; use \code{cores = 1} for reproducible studies.
+#'   An explicit \code{seed} assigns a reproducible seed to each replication.
 #' @param keep_raw Keep every replication in the result.
 #' @return An object of class \code{"ss_sim"} with \code{summary} (for R),
 #'   \code{parameters} (per-parameter bias and MSE), \code{true_R} and
@@ -42,11 +41,25 @@ ss_simulate <- function(strength, stress, par_x, par_y, n, MC = 1000,
                         ci = "auto", level = 0.95, B = 200, iter = 5000,
                         burnin = 1000, prior = NULL, seed = NULL, cores = 1,
                         keep_raw = TRUE) {
-  par_x <- .name_par(par_x, strength)
-  par_y <- .name_par(par_y, stress)
+  whole <- function(x, minimum = 1) is.numeric(x) && length(x) > 0L &&
+    all(is.finite(x) & x >= minimum & x <= .Machine$integer.max & x == floor(x))
+  if (!whole(MC) || length(MC) != 1L) stop("'MC' must be a positive integer")
+  if (!whole(cores) || length(cores) != 1L) stop("'cores' must be a positive integer")
+  if (!whole(n, 2) || (is.matrix(n) && ncol(n) != 2L))
+    stop("'n' must contain integer sample sizes of at least two, with two columns if a matrix")
+  if (!is.character(methods) || !length(methods) || anyNA(methods) || anyDuplicated(methods) ||
+      !all(methods %in% c("mle", "mps", "lse", "wlse", "cvm", "ad", "jackknife", "bootstrap", "bayes")))
+    stop("'methods' must contain distinct supported estimation methods")
+  if (!is.numeric(level) || length(level) != 1L || !is.finite(level) || level <= 0 || level >= 1)
+    stop("'level' must lie strictly between zero and one")
+  if (!is.null(seed)) {
+    if (!whole(seed, 0) || length(seed) != 1L) stop("'seed' must be a nonnegative integer")
+    set.seed(seed)
+  }
+  par_x <- .need_par(strength, par_x)
+  par_y <- .need_par(stress, par_y)
   true_R <- ss_R(strength, stress, par_x, par_y, c = c)
   nn <- if (is.matrix(n)) n else cbind(n, n)
-  if (!is.null(seed)) set.seed(seed)
   run <- if (cores > 1 && .Platform$OS.type == "unix") {
     function(f) mclapply(seq_len(MC), f, mc.cores = cores)
   } else {
@@ -56,9 +69,16 @@ ss_simulate <- function(strength, stress, par_x, par_y, n, MC = 1000,
   raw <- do.call(rbind, lapply(seq_len(nrow(nn)), function(s) {
     nx <- nn[s, 1]
     ny <- nn[s, 2]
+    seeds <- if (!is.null(seed)) sample.int(.Machine$integer.max, MC, replace = TRUE) else NULL
+    failed_rep <- function(r) do.call(rbind, lapply(methods, function(m)
+      .sim_row(r, nx, ny, m, NULL, strength, stress)))
     one_rep <- function(r) {
-      x <- .rand(strength, nx, par_x)
-      y <- .rand(stress, ny, par_y)
+      if (!is.null(seeds)) set.seed(seeds[r])
+      samples <- tryCatch(list(x = .rand(strength, nx, par_x),
+                               y = .rand(stress, ny, par_y)), error = function(e) NULL)
+      if (is.null(samples)) return(failed_rep(r))
+      x <- samples$x
+      y <- samples$y
       do.call(rbind, lapply(methods, function(m) {
         res <- tryCatch(suppressWarnings(
           ss_estimate_R(x, y, strength, stress, method = m, ci = ci, level = level,
@@ -68,7 +88,7 @@ ss_simulate <- function(strength, stress, par_x, par_y, n, MC = 1000,
       }))
     }
     reps <- run(one_rep)
-    reps <- reps[vapply(reps, is.data.frame, logical(1))]
+    for (r in seq_len(MC)) if (!is.data.frame(reps[[r]])) reps[[r]] <- failed_rep(r)
     do.call(rbind, reps)
   }))
 
@@ -157,7 +177,9 @@ print.ss_sim <- function(x, ...) {
     e <- d$R_hat[ok]
     ci_ok <- is.finite(d$lower) & is.finite(d$upper)
     data.frame(n_x = d$n_x[1], n_y = d$n_y[1], method = d$method[1], R = true_R,
-               mean = mean(e), bias = mean(e) - true_R, mse = mean((e - true_R)^2),
+               mean = if (length(e)) mean(e) else NA_real_,
+               bias = if (length(e)) mean(e) - true_R else NA_real_,
+               mse = if (length(e)) mean((e - true_R)^2) else NA_real_,
                coverage = if (any(ci_ok)) mean(d$lower[ci_ok] <= true_R &
                                                  true_R <= d$upper[ci_ok]) else NA_real_,
                length = if (any(ci_ok)) mean(d$upper[ci_ok] - d$lower[ci_ok]) else NA_real_,
@@ -167,8 +189,9 @@ print.ss_sim <- function(x, ...) {
     do.call(rbind, lapply(names(truth), function(p) {
       e <- d[[p]][is.finite(d[[p]])]
       data.frame(n_x = d$n_x[1], n_y = d$n_y[1], method = d$method[1],
-                 parameter = p, true = truth[[p]], mean = mean(e),
-                 bias = mean(e) - truth[[p]], mse = mean((e - truth[[p]])^2),
+                 parameter = p, true = truth[[p]], mean = if (length(e)) mean(e) else NA_real_,
+                 bias = if (length(e)) mean(e) - truth[[p]] else NA_real_,
+                 mse = if (length(e)) mean((e - truth[[p]])^2) else NA_real_,
                  stringsAsFactors = FALSE)
     }))
   }))

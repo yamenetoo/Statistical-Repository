@@ -1,8 +1,8 @@
 Package: StressSystems
 Type: Package
 Title: Stress-Strength Reliability for Arbitrary Distributions
-Version: 0.1.0
-Date: 2026-11-06
+Version: 0.1.1
+Date: 2026-12-23
 Authors@R: c(
     person("Mohamad Yamen", "AL Mohamad", email = "yamenmohamad@tabrizu.ac.ir",
            role = c("aut", "cre", "cph"), comment = c(ORCID = "0009-0009-1665-7203")),
@@ -11,8 +11,8 @@ Authors@R: c(
     person("Hossein", "Jabbari Khamnei", email = "h_jabbari@tabrizu.ac.ir",
            role = "aut", comment = c(ORCID = "0000-0003-0902-0967")))
 Description: Computes and estimates the stress-strength reliability
-    R = P(Y < X) (Kotz, Lumelskii and Pensky, 2003, World Scientific)
-    for any pair of continuous distributions given by their density and
+    R = P(Y < X) (Kotz, Lumelskii and Pensky (2003, ISBN:981-238-057-4))
+    for independent continuous distributions supplied through their density and
     distribution functions, including the standard families of 'R' found by
     name. Beyond the single-component model it covers multi-stress
     environments, the three-variable model P(Z < Y < X), s-out-of-k systems
