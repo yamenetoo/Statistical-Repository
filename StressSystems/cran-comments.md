@@ -19,3 +19,11 @@ Insert a point-by-point response to the actual CRAN email before uploading.
 ## Notes
 
 The default core count is one. Explicitly seeded simulations use per-replication seeds for reproducibility across supported execution modes. Computationally intensive examples must be timed and checked before submission.
+
+## Before resubmission
+
+* Review the actual CRAN email, including every reviewer request.
+* Record CI and win-builder results and time the examples.
+* Download the successful Linux release source artifact and verify its version.
+* Rebuild the PDF documentation in docs/ if it is to be distributed through GitHub.
+* Submit using the CRAN web form only after the remaining items are resolved.

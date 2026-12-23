@@ -9,6 +9,9 @@ on:
   workflow_dispatch:
 permissions:
   contents: read
+concurrency:
+  group: stresssystems-${{ github.ref }}
+  cancel-in-progress: true
 jobs:
   check:
     runs-on: ${{ matrix.os }}
@@ -21,7 +24,7 @@ jobs:
           - {os: windows-latest, r: release}
           - {os: macos-latest, r: release}
     env:
-      R_KEEP_PKG_SOURCE: yes
+      R_KEEP_PKG_SOURCE: 'yes'
       _R_CHECK_LIMIT_CORES_: 'true'
     steps:
       - uses: actions/checkout@v4
@@ -30,6 +33,8 @@ jobs:
           r-version: ${{ matrix.r }}
           use-public-rspm: true
       - uses: r-lib/actions/setup-pandoc@v2
+      - uses: r-lib/actions/setup-tinytex@v2
+        if: matrix.os == 'ubuntu-latest' && matrix.r == 'release'
       - uses: r-lib/actions/setup-r-dependencies@v2
         with:
           working-directory: StressSystems
@@ -38,7 +43,7 @@ jobs:
       - uses: r-lib/actions/check-r-package@v2
         with:
           working-directory: StressSystems
-          args: 'c("--as-cran", "--no-manual")'
+          args: ${{ matrix.os == 'ubuntu-latest' && matrix.r == 'release' && 'c("--as-cran")' || 'c("--as-cran", "--no-manual")' }}
           error-on: '"warning"'
       - name: Build source archive
         if: matrix.os == 'ubuntu-latest' && matrix.r == 'release'

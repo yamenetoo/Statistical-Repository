@@ -6,7 +6,7 @@
 ![version](https://img.shields.io/badge/version-0.1.1-blue)
 ![license](https://img.shields.io/badge/license-GPL--3-green)
 
-**Documentation:** [vignette (PDF)](docs/StressSystems-vignette.pdf) · [reference manual (PDF)](docs/StressSystems-manual.pdf)
+**Documentation:** [current vignette source](vignettes/StressSystems.Rmd) · [help pages](man/) · [previous 0.1.0 vignette PDF](docs/StressSystems-vignette.pdf) · [previous 0.1.0 reference PDF](docs/StressSystems-manual.pdf)
 
 ---
 

@@ -26,7 +26,7 @@
 #'   \code{"bayes"} or \code{"none"}.
 #' @param level Confidence level.
 #' @param c Stress scaling factor.
-#' @param B Bootstrap samples for \code{ci = "boot"}.
+#' @param B Bootstrap samples for \code{ci = "boot"} or \code{method = "bootstrap"}.
 #' @param base Point method inside jackknife and bootstrap estimators.
 #' @param ndraw Maximum number of posterior draws used to compute R.
 #' @param ... Passed to \code{\link{ss_fit}} (e.g. \code{iter}, \code{burnin},
