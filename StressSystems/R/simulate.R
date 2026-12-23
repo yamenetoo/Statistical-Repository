@@ -60,6 +60,8 @@ ss_simulate <- function(strength, stress, par_x, par_y, n, MC = 1000,
   par_y <- .need_par(stress, par_y)
   true_R <- ss_R(strength, stress, par_x, par_y, c = c)
   nn <- if (is.matrix(n)) n else cbind(n, n)
+  scenario_seeds <- if (!is.null(seed))
+    lapply(seq_len(nrow(nn)), function(i) sample.int(.Machine$integer.max, MC, replace = TRUE)) else NULL
   run <- if (cores > 1 && .Platform$OS.type == "unix") {
     function(f) mclapply(seq_len(MC), f, mc.cores = cores)
   } else {
@@ -69,7 +71,7 @@ ss_simulate <- function(strength, stress, par_x, par_y, n, MC = 1000,
   raw <- do.call(rbind, lapply(seq_len(nrow(nn)), function(s) {
     nx <- nn[s, 1]
     ny <- nn[s, 2]
-    seeds <- if (!is.null(seed)) sample.int(.Machine$integer.max, MC, replace = TRUE) else NULL
+    seeds <- if (!is.null(scenario_seeds)) scenario_seeds[[s]] else NULL
     failed_rep <- function(r) do.call(rbind, lapply(methods, function(m)
       .sim_row(r, nx, ny, m, NULL, strength, stress)))
     one_rep <- function(r) {

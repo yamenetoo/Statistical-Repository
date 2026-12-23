@@ -95,7 +95,9 @@ ss_R3 <- function(lower, stress, upper, par_z = NULL, par_y = NULL, par_x = NULL
 #' sapply(1:3, function(s) ss_sk(X, Y, s = s, k = 3))
 #' @export
 ss_sk <- function(strength, stress, s, k, par_x = NULL, par_y = NULL, c = 1, ...) {
-  if (!(s >= 1 && k >= s)) stop("need 1 <= s <= k")
+  .check_count(s, "s")
+  .check_count(k, "k")
+  if (k < s) stop("need 1 <= s <= k")
   par_x <- .need_par(strength, par_x)
   par_y <- .need_par(stress, par_y)
   .check_c(c)
@@ -125,6 +127,7 @@ ss_sk <- function(strength, stress, s, k, par_x = NULL, par_y = NULL, c = 1, ...
 #' ss_cascade(X, Y, n = 3, c = 0.8)
 #' @export
 ss_cascade <- function(strength, stress, n, c = 1, par_x = NULL, par_y = NULL, ...) {
+  .check_count(n, "n")
   .check_c(c)
   sx <- .stage_list(strength, par_x, n)
   sy <- .stage_list(stress, par_y, n)
@@ -169,6 +172,7 @@ print.ss_cascade <- function(x, ...) {
     if (is.null(pars)) pars <- rep(list(NULL), length(dists))
     if (length(pars) == 1 && length(dists) > 1) pars <- rep(pars, length(dists))
   }
+  if (!length(dists)) stop("at least one distribution is required")
   if (length(pars) != length(dists)) stop("number of parameter sets does not match")
   if (!is.null(n) && length(dists) != n) stop("expected ", n, " stages")
   lapply(seq_along(dists), function(i)

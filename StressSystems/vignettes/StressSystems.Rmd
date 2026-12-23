@@ -75,7 +75,7 @@ W <- ss_dist("weibull")
 W$par_names
 ```
 
-For families found by name the support is guessed by evaluating the density
+For families found by name the quantile endpoints are used when available; otherwise the support is guessed by evaluating the density
 just outside $(0, 1)$, and a message reports the guess. Pass `lower` and
 `upper` to set the support yourself and silence the message:
 

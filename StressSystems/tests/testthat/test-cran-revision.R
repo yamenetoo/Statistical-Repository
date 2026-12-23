@@ -26,7 +26,17 @@ test_that("simulation validates inputs and counts failed draws", {
 test_that("explicit seeds give repeatable simulations", {
   E <- ss_dist("exp", par = c(rate = 1), lower = 0, upper = Inf)
   go <- function(cores) ss_simulate(E, E, c(rate = 1), c(rate = 2),
-    n = 8, MC = 2, methods = "mle", ci = "auto", seed = 12, cores = cores)
+    n = c(8, 10), MC = 2, methods = "mle", ci = "auto", seed = 12, cores = cores)
   expect_equal(go(1)$raw, go(1)$raw)
   if (.Platform$OS.type == "unix") expect_equal(go(1)$raw, go(2)$raw)
+})
+
+test_that("invalid estimator and system inputs fail explicitly", {
+  E <- ss_dist("exp", par = c(rate = 1), lower = 0, upper = Inf)
+  expect_error(ss_fit(c(1, NA, 2), E), "finite numeric vector")
+  expect_error(ss_bootstrap(c(1, 2, 3), E, B = 1), "B")
+  expect_error(ss_bayes(c(1, 2, 3), E, iter = 1), "iter")
+  expect_error(ss_estimate_R(c(1, 2), c(1, 2), E, E, level = 1), "level")
+  expect_error(ss_sk(E, E, s = 1.5, k = 3), "s")
+  expect_error(ss_cascade(E, E, n = 0), "n")
 })

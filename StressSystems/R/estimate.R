@@ -1,5 +1,12 @@
 .point_methods <- c("mle", "mps", "lse", "wlse", "cvm", "ad")
 
+.check_count <- function(x, name, minimum = 1L) {
+  if (!is.numeric(x) || length(x) != 1L || !is.finite(x) ||
+      x < minimum || x > .Machine$integer.max || x != floor(x))
+    stop("'", name, "' must be an integer >= ", minimum)
+  invisible(TRUE)
+}
+
 #' Estimate the parameters of a distribution
 #'
 #' Works for any \code{\link{ss_dist}}. Optimisation is done on an
@@ -75,11 +82,13 @@ ss_jackknife <- function(x, dist, base = "mle", start = NULL) {
   x <- .check_data(x, dist)
   full <- .fit_point(x, dist, base, start)
   n <- length(x)
+  if (n - 1L <= length(dist$par_names)) stop("too few observations for jackknife")
   loo <- do.call(rbind, lapply(seq_len(n), function(i)
     tryCatch(.fit_point(x[-i], dist, base, start = full$estimate, screen = FALSE)$estimate,
              error = function(e) setNames(rep(NA_real_, length(dist$par_names)),
                                           dist$par_names))))
-  m <- colMeans(loo, na.rm = TRUE)
+  if (any(!is.finite(loo))) stop("one or more jackknife fits failed")
+  m <- colMeans(loo)
   est <- n * full$estimate - (n - 1) * m
   if (!.inside(est, dist)) {
     warning("jackknife correction left the parameter space; using the leave-one-out mean")
@@ -112,6 +121,7 @@ ss_bootstrap <- function(x, dist, base = "mle", start = NULL, B = 200,
                          type = c("parametric", "nonparametric"), ...) {
   base <- match.arg(base, .point_methods)
   type <- match.arg(type)
+  .check_count(B, "B", 2L)
   x <- .check_data(x, dist)
   full <- .fit_point(x, dist, base, start)
   n <- length(x)
@@ -119,13 +129,16 @@ ss_bootstrap <- function(x, dist, base = "mle", start = NULL, B = 200,
     xb <- if (type == "parametric") .rand(dist, n, full$estimate) else sample(x, n, TRUE)
     .fit_point(xb, dist, base, start = full$estimate, screen = FALSE)$estimate
   }, error = function(e) setNames(rep(NA_real_, length(dist$par_names)), dist$par_names))))
-  m <- colMeans(reps, na.rm = TRUE)
+  ok <- apply(reps, 1, function(v) all(is.finite(v)))
+  if (sum(ok) < 2L) stop("fewer than two bootstrap fits succeeded")
+  if (any(!ok)) warning(sum(!ok), " bootstrap fits failed")
+  m <- colMeans(reps[ok, , drop = FALSE])
   est <- 2 * full$estimate - m
   if (!.inside(est, dist)) {
     warning("bootstrap correction left the parameter space; using the uncorrected estimate")
     est <- full$estimate
   }
-  se <- apply(reps, 2, sd, na.rm = TRUE)
+  se <- apply(reps[ok, , drop = FALSE], 2, sd)
   structure(list(estimate = est, method = "bootstrap", base = base, type = type,
                  se = se, full = full, replicates = reps, dist = dist, n = n),
             class = "ss_fit")
@@ -161,6 +174,12 @@ ss_bootstrap <- function(x, dist, base = "mle", start = NULL, B = 200,
 #' @export
 ss_bayes <- function(x, dist, prior = NULL, iter = 10000, burnin = 2000, thin = 1,
                      start = NULL, proposal = NULL, ...) {
+  .check_count(iter, "iter", 2L)
+  .check_count(burnin, "burnin", 0L)
+  .check_count(thin, "thin", 1L)
+  if (floor(iter / thin) < 2L) stop("iter and thin must retain at least two draws")
+  if (as.double(burnin) + iter > .Machine$integer.max) stop("too many iterations")
+  if (!is.null(prior) && !is.function(prior)) stop("'prior' must be a function")
   x <- .check_data(x, dist)
   init <- tryCatch(.fit_point(x, dist, "mle", start), error = function(e) NULL)
   eta <- if (!is.null(init)) init$eta else
@@ -185,6 +204,7 @@ ss_bayes <- function(x, dist, prior = NULL, iter = 10000, burnin = 2000, thin = 
 
   target <- if (k == 1) 0.44 else 0.234
   cur <- lp(eta)
+  if (!is.finite(cur)) stop("initial parameters have non-finite log posterior; supply valid starting values")
   scl <- 1
   acc <- 0
   win <- 0
@@ -230,8 +250,9 @@ print.ss_fit <- function(x, ...) {
 # ---------------------------------------------------------------------------
 
 .check_data <- function(x, dist) {
+  if (!is.numeric(x) || !is.null(dim(x)) || any(!is.finite(x)))
+    stop("data must be a finite numeric vector")
   x <- as.numeric(x)
-  x <- x[is.finite(x)]
   if (any(x < dist$lower | x > dist$upper))
     stop("data outside the support (", dist$lower, ", ", dist$upper, ")")
   if (length(x) <= length(dist$par_names)) stop("too few observations")
@@ -284,7 +305,10 @@ print.ss_fit <- function(x, ...) {
 .fit_point <- function(x, dist, method, start = NULL, screen = TRUE, n_random = 30) {
   method <- match.arg(method, .point_methods)
   obj <- .free_obj(.objective(method, x, dist), dist)
-  if (!is.null(start)) start <- .name_par(start, dist)
+  if (!is.null(start)) {
+    start <- .name_par(start, dist)
+    .check_inside(start, dist$constraints)
+  }
   if (screen || is.null(start)) {
     base <- if (!is.null(start)) start else dist$default
     e0 <- .to_free(base, dist)

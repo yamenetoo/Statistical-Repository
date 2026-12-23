@@ -51,9 +51,18 @@ ss_estimate_R <- function(x, y, strength, stress, method = "mle",
                           level = 0.95, c = 1, B = 500, base = "mle",
                           ndraw = 1000, ...) {
   ci <- match.arg(ci)
+  .check_c(c)
+  if (!is.numeric(level) || length(level) != 1L || !is.finite(level) || level <= 0 || level >= 1)
+    stop("'level' must lie strictly between zero and one")
+  if (ci == "boot" || method == "bootstrap") .check_count(B, "B", 2L)
+  if (method == "bayes") .check_count(ndraw, "ndraw", 2L)
   if (ci == "auto") ci <- switch(method, mle = "delta", bayes = "bayes", "none")
-  fx <- ss_fit(x, strength, method = method, base = base, ...)
-  fy <- ss_fit(y, stress, method = method, base = base, ...)
+  fit <- function(z, dist) {
+    if (method == "bootstrap") ss_fit(z, dist, method = method, base = base, B = B, ...)
+    else ss_fit(z, dist, method = method, base = base, ...)
+  }
+  fx <- fit(x, strength)
+  fy <- fit(y, stress)
   alpha <- 1 - level
   out <- list(estimate = NA_real_, lower = NA_real_, upper = NA_real_, se = NA_real_,
               method = method, ci = ci, level = level, c = c,
@@ -87,8 +96,12 @@ ss_estimate_R <- function(x, y, strength, stress, method = "mle",
       g <- .grad_R(strength, stress, fx$eta, fy$eta, c)
       v <- sum(g$x * (fx$vcov_free %*% g$x)) + sum(g$y * (fy$vcov_free %*% g$y))
       R <- out$estimate
-      out$se <- sqrt(max(v, 0))
-      if (R > 0 && R < 1) {
+      if (!is.finite(v) || v < 0) {
+        warning("invalid delta-method variance; no interval returned")
+      } else {
+        out$se <- sqrt(v)
+      }
+      if (is.finite(out$se) && R > 0 && R < 1) {
         z <- qnorm(1 - alpha / 2)
         se_l <- out$se / (R * (1 - R))
         out$lower <- plogis(qlogis(R) - z * se_l)
@@ -108,6 +121,8 @@ ss_estimate_R <- function(x, y, strength, stress, method = "mle",
       ss_R(strength, stress, ex, ey, c = c)
     }, error = function(e) NA_real_), numeric(1))
     Rb <- Rb[is.finite(Rb)]
+    if (length(Rb) < 2L) stop("fewer than two bootstrap reliability estimates succeeded")
+    if (length(Rb) < B) warning(B - length(Rb), " bootstrap reliability estimates failed")
     q <- quantile(Rb, c(alpha / 2, 1 - alpha / 2), names = FALSE)
     out$lower <- q[1]
     out$upper <- q[2]
