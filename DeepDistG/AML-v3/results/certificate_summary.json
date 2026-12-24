@@ -1,0 +1,10 @@
+{
+  "candidate_count": 25,
+  "unique_closest": "S2.5-P2.5",
+  "certified_delta_lower": "0.024491818566",
+  "certified_delta_upper": "0.024526193567",
+  "subdivision_nodes": 16561,
+  "sufficient_n": 12300,
+  "alpha": "0.05",
+  "arithmetic": "exact rational intervals with 2^-100 outward rounding"
+}
