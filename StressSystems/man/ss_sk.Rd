@@ -36,5 +36,5 @@ sapply(1:3, function(s) ss_sk(X, Y, s = s, k = 3))
 Bhattacharyya, G. K. and Johnson, R. A. (1974). Estimation of
   reliability in a multicomponent stress-strength model. \emph{Journal of
   the American Statistical Association}.
-  \doi{10.2307/2286173}
+  \doi{10.1080/01621459.1974.10480238}
 }

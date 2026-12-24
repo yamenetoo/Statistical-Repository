@@ -35,7 +35,7 @@ ss_estimate_R(
 
 \item{c}{Stress scaling factor.}
 
-\item{B}{Bootstrap samples for \code{ci = "boot"}.}
+\item{B}{Bootstrap samples for \code{ci = "boot"} or \code{method = "bootstrap"}.}
 
 \item{base}{Point method inside jackknife and bootstrap estimators.}
 

@@ -1,7 +1,7 @@
 #' StressSystems: Stress-Strength Reliability for Arbitrary Distributions
 #'
 #' Computes and estimates stress-strength reliability \eqn{R = P(Y < X)} for
-#' any pair of continuous distributions, for single components and for
+#' compatible independent continuous distributions, for single components and for
 #' multi-stress, three-variable, s-out-of-k and cascade systems.
 #'
 #' Main functions:

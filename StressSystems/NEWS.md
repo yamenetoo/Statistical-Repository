@@ -1,3 +1,12 @@
+# StressSystems 0.1.1
+
+* Prepare a revised initial CRAN submission (not yet submitted).
+* Address the CRAN review of 2026-12-22: add the verified ISBN to the first reference, enclose all publication years in parentheses, and use correctly formatted DOI links in DESCRIPTION. Clarify distribution requirements.
+* Improve support inference using available quantile functions, validate support bounds, and check supplied parameters.
+* Validate simulation inputs, preserve failed replications, and make explicitly seeded simulations reproducible across serial and forked execution.
+* Validate estimator inputs, reject incomplete jackknife fits, report unsuccessful bootstrap fits, and validate system sizes and interval variance.
+* Add regression tests and dedicated cross-platform CRAN-style CI.
+
 # StressSystems 0.1.0
 
 * First release.

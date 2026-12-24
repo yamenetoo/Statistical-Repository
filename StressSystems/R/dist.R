@@ -5,7 +5,7 @@
 #' \code{d<name>}, \code{p<name>}, \code{q<name>} and \code{r<name>} are looked
 #' up (for example \code{"weibull"} finds \code{dweibull}, \code{pweibull}, ...)
 #' and the parameter names are read from the arguments of the density, so any
-#' family that follows R's \code{d/p/q/r} convention works without extra code.
+#' compatible continuous family following R's \code{d/p/q/r} convention can be used, provided its parameter constraints and support are correctly specified.
 #' Only \code{d} and \code{p} are required; missing quantile and random
 #' functions are replaced by numerical inversion of \code{p}.
 #'
@@ -17,7 +17,8 @@
 #' default arguments or the middle of each parameter's range.
 #'
 #' When \code{lower} or \code{upper} is missing for a family that is not
-#' built in, the support is guessed by evaluating the density just outside
+#' built in, quantile endpoints are used when available. Otherwise the support
+#' is guessed by evaluating the density just outside
 #' (0, 1): it is taken as (0, 1), (0, Inf), (-Inf, 1) or (-Inf, Inf), and a
 #' message reports the guess. Give \code{lower} and \code{upper} to set the
 #' support explicitly and silence the message.
@@ -104,13 +105,17 @@ ss_dist <- function(name = NULL, d = NULL, p = NULL, q = NULL, r = NULL,
   }
 
   if (is.null(lower) || is.null(upper)) {
-    s <- .guess_support(d, if (is.null(par)) default else par)
+    s <- .guess_support(d, if (is.null(par)) default else par, q)
     if (is.null(lower)) lower <- s[1]
     if (is.null(upper)) upper <- s[2]
     message("support of '", if (is.null(name)) "user distribution" else name,
             "' taken as (", lower, ", ", upper,
             "); pass 'lower'/'upper' if this is wrong")
   }
+
+  if (!is.numeric(lower) || !is.numeric(upper) || length(lower) != 1L ||
+      length(upper) != 1L || is.na(lower) || is.na(upper) || lower >= upper)
+    stop("'lower' and 'upper' must be ordered numeric support bounds")
 
   structure(list(name = name, d = d, p = p, q = q, r = r, par = par,
                  par_names = pn, constraints = cons, default = default,
@@ -171,7 +176,14 @@ print.ss_dist <- function(x, ...) {
   0
 }
 
-.guess_support <- function(d, par) {
+.guess_support <- function(d, par, q = NULL) {
+  if (is.function(q)) {
+    endpoints <- tryCatch(suppressWarnings(do.call(q, c(list(c(0, 1)), as.list(par)))),
+                          error = function(e) NULL)
+    if (is.numeric(endpoints) && length(endpoints) == 2L &&
+        !anyNA(endpoints) && endpoints[1L] < endpoints[2L])
+      return(as.numeric(endpoints))
+  }
   dd <- function(x) tryCatch(suppressWarnings(do.call(d, c(list(x), as.list(par)))),
                              error = function(e) NA_real_)
   lower <- if (isTRUE(any(dd(c(-0.5, -2, -10)) > 0))) -Inf else 0
@@ -207,7 +219,9 @@ print.ss_dist <- function(x, ...) {
   if (is.null(par))
     stop("parameters of '", if (is.null(dist$name)) "distribution" else dist$name,
          "' are not set; pass them explicitly or via ss_dist(par = )")
-  .name_par(par, dist)
+  par <- .name_par(par, dist)
+  .check_inside(par, dist$constraints)
+  par
 }
 
 .inside <- function(theta, dist) {
@@ -242,7 +256,9 @@ print.ss_dist <- function(x, ...) {
   f <- function(x) .cdf(dist, x, par) - u
   lo <- if (is.finite(dist$lower)) dist$lower else -1
   hi <- if (is.finite(dist$upper)) dist$upper else 1
-  if (hi <= lo) hi <- lo + 1
+  if (hi <= lo) {
+    if (is.finite(dist$upper)) lo <- hi - 1 else hi <- lo + 1
+  }
   i <- 0
   while (!is.finite(dist$lower) && f(lo) > 0 && i < 200) { lo <- 2 * lo - 1; i <- i + 1 }
   i <- 0

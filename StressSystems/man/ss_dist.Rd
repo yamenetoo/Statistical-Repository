@@ -47,7 +47,7 @@ functions. When only \code{name} is given, the functions
 \code{d<name>}, \code{p<name>}, \code{q<name>} and \code{r<name>} are looked
 up (for example \code{"weibull"} finds \code{dweibull}, \code{pweibull}, ...)
 and the parameter names are read from the arguments of the density, so any
-family that follows R's \code{d/p/q/r} convention works without extra code.
+compatible continuous family following R's \code{d/p/q/r} convention can be used, provided its parameter constraints and support are correctly specified.
 Only \code{d} and \code{p} are required; missing quantile and random
 functions are replaced by numerical inversion of \code{p}.
 }
@@ -60,7 +60,8 @@ says otherwise, starting values for estimation come from the density's
 default arguments or the middle of each parameter's range.
 
 When \code{lower} or \code{upper} is missing for a family that is not
-built in, the support is guessed by evaluating the density just outside
+built in, quantile endpoints are used when available. Otherwise the support
+is guessed by evaluating the density just outside
 (0, 1): it is taken as (0, 1), (0, Inf), (-Inf, 1) or (-Inf, Inf), and a
 message reports the guess. Give \code{lower} and \code{upper} to set the
 support explicitly and silence the message.
