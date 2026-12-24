@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1240" height="550" viewBox="0 0 1240 550" role="img" aria-labelledby="title desc">
+<title id="title">StressSystems: stress-strength model classification tree</title>
+<desc id="desc">Five reliability functions cover seven model configurations: classical, scaled stress, shared strength, independent strengths, ordered variables, s-out-of-k and cascade.</desc>
+<rect x="1" y="1" width="1238" height="548" rx="18" fill="#FFFFFF" stroke="#D6E0E9" stroke-width="1.5"/>
+<rect x="410" y="22" width="420" height="82" rx="12" fill="#17365D" stroke="#17365D" stroke-width="1.5"/>
+<text x="620" y="54" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="27" font-weight="700" fill="#FFFFFF">StressSystems</text>
+<text x="620" y="80" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="17" font-weight="400" fill="#E3EDF7">Stress-strength reliability</text>
+<path d="M620 104 V132 M140 132 H1100" fill="none" stroke="#71859A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M140 132 V158" fill="none" stroke="#71859A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="24" y="158" width="232" height="76" rx="12" fill="#DCEAF7" stroke="#53789D" stroke-width="1.5"/>
+<text x="140" y="189" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="17" font-weight="700" fill="#233B52">Single component</text>
+<text x="140" y="213" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="400" fill="#385F86">ss_R()</text>
+<path d="M140 234 V251 H32 V427 M32 308 H44 M32 427 H44" fill="none" stroke="#71859A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="44" y="266" width="212" height="84" rx="10" fill="#F5F8FC" stroke="#849BB0" stroke-width="1.5"/>
+<text x="150" y="289" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="700" fill="#233B52">Classical</text>
+<text x="150" y="311" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="14" font-weight="400" fill="#233B52">P(Y &lt; X)</text>
+<text x="150" y="331" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="13" font-weight="400" fill="#4B6076">c = 1</text>
+<rect x="44" y="385" width="212" height="84" rx="10" fill="#F5F8FC" stroke="#849BB0" stroke-width="1.5"/>
+<text x="150" y="408" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="700" fill="#233B52">Scaled stress</text>
+<text x="150" y="430" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="14" font-weight="400" fill="#233B52">P(cY &lt; X)</text>
+<text x="150" y="450" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="13" font-weight="400" fill="#4B6076">c &gt; 0, c ≠ 1</text>
+<path d="M380 132 V158" fill="none" stroke="#71859A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="264" y="158" width="232" height="76" rx="12" fill="#DCEAF7" stroke="#53789D" stroke-width="1.5"/>
+<text x="380" y="189" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="17" font-weight="700" fill="#233B52">Multiple stresses</text>
+<text x="380" y="213" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="400" fill="#385F86">ss_multistress()</text>
+<path d="M380 234 V251 H272 V427 M272 308 H284 M272 427 H284" fill="none" stroke="#71859A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="284" y="266" width="212" height="84" rx="10" fill="#F5F8FC" stroke="#849BB0" stroke-width="1.5"/>
+<text x="390" y="289" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="700" fill="#233B52">Shared strength</text>
+<text x="390" y="311" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="14" font-weight="400" fill="#233B52">One strength X</text>
+<text x="390" y="331" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="13" font-weight="400" fill="#4B6076">All stresses must be resisted</text>
+<rect x="284" y="385" width="212" height="84" rx="10" fill="#F5F8FC" stroke="#849BB0" stroke-width="1.5"/>
+<text x="390" y="408" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="700" fill="#233B52">Independent strengths</text>
+<text x="390" y="430" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="14" font-weight="400" fill="#233B52">One strength per stress</text>
+<text x="390" y="450" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="13" font-weight="400" fill="#4B6076">All components must survive</text>
+<path d="M620 132 V158" fill="none" stroke="#71859A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="504" y="158" width="232" height="76" rx="12" fill="#DCEAF7" stroke="#53789D" stroke-width="1.5"/>
+<text x="620" y="189" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="17" font-weight="700" fill="#233B52">Three-variable model</text>
+<text x="620" y="213" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="400" fill="#385F86">ss_R3()</text>
+<path d="M620 234 V266" fill="none" stroke="#71859A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="508" y="266" width="224" height="84" rx="10" fill="#F5F8FC" stroke="#849BB0" stroke-width="1.5"/>
+<text x="620" y="289" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="700" fill="#233B52">Ordered variables</text>
+<text x="620" y="311" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="14" font-weight="400" fill="#233B52">P(Z &lt; Y &lt; X)</text>
+<text x="620" y="331" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="13" font-weight="400" fill="#4B6076">Joint ordered event</text>
+<path d="M860 132 V158" fill="none" stroke="#71859A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="744" y="158" width="232" height="76" rx="12" fill="#DCEAF7" stroke="#53789D" stroke-width="1.5"/>
+<text x="860" y="189" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="17" font-weight="700" fill="#233B52">s-out-of-k system</text>
+<text x="860" y="213" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="400" fill="#385F86">ss_sk()</text>
+<path d="M860 234 V266" fill="none" stroke="#71859A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="748" y="266" width="224" height="84" rx="10" fill="#F5F8FC" stroke="#849BB0" stroke-width="1.5"/>
+<text x="860" y="289" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="700" fill="#233B52">Common stress</text>
+<text x="860" y="311" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="14" font-weight="400" fill="#233B52">At least s of k</text>
+<text x="860" y="331" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="13" font-weight="400" fill="#4B6076">components survive</text>
+<path d="M1100 132 V158" fill="none" stroke="#71859A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="984" y="158" width="232" height="76" rx="12" fill="#DCEAF7" stroke="#53789D" stroke-width="1.5"/>
+<text x="1100" y="189" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="17" font-weight="700" fill="#233B52">Cascade system</text>
+<text x="1100" y="213" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="400" fill="#385F86">ss_cascade()</text>
+<path d="M1100 234 V266" fill="none" stroke="#71859A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="988" y="266" width="224" height="84" rx="10" fill="#F5F8FC" stroke="#849BB0" stroke-width="1.5"/>
+<text x="1100" y="289" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="700" fill="#233B52">Sequential standby</text>
+<text x="1100" y="311" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="14" font-weight="400" fill="#233B52">Next stage takes over</text>
+<text x="1100" y="331" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="13" font-weight="400" fill="#4B6076">Stress scales after failure</text>
+<path d="M24 493 H1216" stroke="#D6E0E9" stroke-width="1"/>
+<text x="620" y="523" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="17" font-weight="700" fill="#385F86">5 reliability functions  •  7 model configurations</text>
+</svg>

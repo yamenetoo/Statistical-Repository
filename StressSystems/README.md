@@ -69,28 +69,7 @@ The tree below classifies the statistical reliability models implemented in
 **StressSystems** by their system structure, rather than by their estimation
 methods. Five reliability functions cover seven model configurations.
 
-```mermaid
-flowchart TD
-    ROOT["StressSystems<br/>Stress-strength reliability"]
-    ROOT --> A["Single component<br/>ss_R()"]
-    ROOT --> B["Multiple stresses<br/>ss_multistress()"]
-    ROOT --> C["Three-variable model<br/>ss_R3()"]
-    ROOT --> D["s-out-of-k system<br/>ss_sk()"]
-    ROOT --> E["Cascade system<br/>ss_cascade()"]
-    A --> A1["Classical<br/>c = 1"]
-    A --> A2["Scaled stress<br/>c > 0, c ≠ 1"]
-    B --> B1["Shared strength<br/>One component withstands all stresses"]
-    B --> B2["Independent strengths<br/>One component per stress"]
-    C --> C1["Ordered variables<br/>Z, Y, X"]
-    D --> D1["At least s of k components survive<br/>Common stress"]
-    E --> E1["Sequential standby stages<br/>Stress changes after failure"]
-    classDef root fill:#17365D,stroke:#17365D,color:#FFFFFF,stroke-width:2px;
-    classDef family fill:#DCEAF7,stroke:#53789D,color:#17365D,stroke-width:1.5px;
-    classDef model fill:#F5F8FC,stroke:#849BB0,color:#17365D;
-    class ROOT root;
-    class A,B,C,D,E family;
-    class A1,A2,B1,B2,C1,D1,E1 model;
-```
+![StressSystems model classification tree: five reliability functions and seven model configurations](docs/stress-strength-model-tree.svg)
 
 **Figure 1.** Classification of the supported stress-strength reliability models.
 The classical and scaled models share `ss_R()`; the shared and independent
