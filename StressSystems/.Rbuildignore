@@ -1,4 +1,4 @@
-^README\.md$
+^README(_AR|_FA)?\.md$
 ^\.Rbuildignore$
 ^.*\.Rproj$
 ^\.Rproj\.user$

@@ -1,5 +1,7 @@
 # StressSystems <img src="man/figures/logo.png" align="right" height="160" alt="StressSystems logo" />
 
+[English](README.md) · [العربية](README_AR.md) · [فارسی](README_FA.md)
+
 **Stress-strength reliability for any pair of continuous distributions — single components and multicomponent systems, with estimation, confidence intervals and Monte Carlo studies.**
 
 [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/yamenetoo/Statistical-Repository/blob/main/StressSystems/notebooks/StressSystems_examples.ipynb)
