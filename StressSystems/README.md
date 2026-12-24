@@ -34,7 +34,9 @@
 In the stress-strength model a component with random strength $X$ works as
 long as it exceeds the random stress $Y$ applied to it. Its reliability is
 
-$$R = P(Y < X) = \int F_Y(x)\, f_X(x)\, dx .$$
+```math
+R = P(Y  \lt  X) = \int F_Y(x)\, f_X(x)\, dx .
+```
 
 Most software for this model is written for one specific pair of
 distributions. **StressSystems** works with **any** two continuous
@@ -46,7 +48,7 @@ the single-component case:
 | Any pair of distributions (by name or user-defined) | ✓ |
 | Stress scaling factor $c$ (amplified or attenuated stress) | ✓ |
 | Multi-stress environments (shared or independent components) | ✓ |
-| Three-variable model $P(Z < Y < X)$ | ✓ |
+| Three-variable model $P(Z  \lt  Y  \lt  X)$ | ✓ |
 | $s$-out-of-$k$ systems | ✓ |
 | Cascade (standby) systems | ✓ |
 | MLE, MPS, LSE, WLSE, Cramér–von Mises, Anderson–Darling | ✓ |
@@ -180,9 +182,11 @@ All functions accept parameters either stored in the distribution objects
 
 ### Single component — `ss_R()`
 
-$$R(c) = P(cY < X) = E_X\!\left[F_Y(X/c)\right], \qquad c > 0 .$$
+```math
+R(c) = P(cY  \lt  X) = E_X\!\left[F_Y(X/c)\right], \qquad c > 0 .
+```
 
-`c = 1` gives the classical $P(Y<X)$; `c > 1` amplifies and `c < 1`
+`c = 1` gives the classical $P(Y \lt X)$; `c > 1` amplifies and `c < 1`
 attenuates the stress.
 
 ```r
@@ -195,9 +199,9 @@ A component faces $k$ independent stresses $Y_1,\dots,Y_k$.
 
 - `components = "shared"` (default) — the same component must withstand all
   of them:
-  $R = P(cY_j < X \ \forall j) = E_X\big[\prod_j F_{Y_j}(X/c)\big]$.
+  $R = P(cY_j  \lt  X \ \forall j) = E_X\big[\prod_j F_{Y_j}(X/c)\big]$.
 - `components = "independent"` — each stress acts on its own independent
-  copy: $R = \prod_j P(cY_j < X_j)$.
+  copy: $R = \prod_j P(cY_j  \lt  X_j)$.
 
 ```r
 ss_multistress(X, Y, par_x = c(shape = 0.7),
@@ -206,9 +210,11 @@ ss_multistress(X, Y, par_x = c(shape = 0.7),
 
 ### Three-variable model — `ss_R3()`
 
-$$R_3 = P(Z < Y < X) = E_Y\!\left[F_Z(Y)\,\{1 - F_X(Y)\}\right].$$
+```math
+R_3 = P(Z  \lt  Y  \lt  X) = E_Y\!\left[F_Z(Y)\,\{1 - F_X(Y)\}\right].
+```
 
-This is **not** $P(Y<X)\,P(Z<Y)$: both events involve the same $Y$.
+This is **not** $P(Y \lt X)\,P(Z \lt Y)$: both events involve the same $Y$.
 
 ```r
 ss_R3(lower = X, stress = Y, upper = X,
@@ -220,7 +226,9 @@ ss_R3(lower = X, stress = Y, upper = X,
 $k$ independent components with common strength distribution, common stress
 $cY$; the system works if at least $s$ components survive:
 
-$$R_{s,k} = \sum_{i=s}^{k}\binom{k}{i}\, E_Y\!\left[\{1-F_X(cY)\}^{i}\,F_X(cY)^{k-i}\right].$$
+```math
+R_{s,k} = \sum_{i=s}^{k}\binom{k}{i}\, E_Y\!\left[\{1-F_X(cY)\}^{i}\,F_X(cY)^{k-i}\right].
+```
 
 ```r
 ss_sk(X, Y, s = 2, k = 3, par_x = c(shape = 0.7), par_y = c(shape = 1, rate = 2))
@@ -228,10 +236,21 @@ ss_sk(X, Y, s = 2, k = 3, par_x = c(shape = 0.7), par_y = c(shape = 1, rate = 2)
 
 ### Cascade system — `ss_cascade()`
 
-$n$ stages; when stage $i-1$ fails, stage $i$ takes over with stress scaled by
-$c^{i-1}$. With $P_i = P(c^{i-1}Y_i < X_i)$ and independent stages,
+The system has $n$ stages. When stage $i-1$ fails, stage $i$ takes over with
+stress scaled by $c^{i-1}$. Assuming independent stages, define the probability
+of success at stage $i$ as follows:
 
-$$R = \sum_{i=1}^{n} P_i \prod_{j<i} (1-P_j).$$
+```math
+P_i = \Pr\!\left(c^{i-1}Y_i \lt X_i\right).
+```
+
+The system reliability is
+
+```math
+R = \sum_{i=1}^{n} P_i \prod_{j=1}^{i-1}(1-P_j).
+```
+
+The empty product for the first stage equals one.
 
 Distributions and parameters may be the same at every stage or differ per
 stage (lists, or one row per stage).
@@ -360,7 +379,7 @@ The complete Topp–Leone / generalized Rayleigh study is in
   available,
   $R = \int_0^1 F_Y\!\big(Q_X(u)/c\big)\,du$.
   The integrand is bounded in $[0,1]$, so densities unbounded at the edge of
-  the support (e.g. Topp–Leone with $\nu<1$) and heavy tails do not cause
+  the support (e.g. Topp–Leone with $\nu \lt 1$) and heavy tails do not cause
   problems. The same device is used for every system measure.
 - **Piecewise integration.** Without a quantile function the density is
   integrated piecewise between quantiles obtained by inverting the CDF.
@@ -376,9 +395,9 @@ The complete Topp–Leone / generalized Rayleigh study is in
 | Function | Purpose |
 |---|---|
 | `ss_dist()` | Define a distribution (built-in, by name, or user-defined) |
-| `ss_R()` | $P(cY<X)$ |
+| `ss_R()` | $P(cY \lt X)$ |
 | `ss_multistress()` | Multi-stress environment |
-| `ss_R3()` | $P(Z<Y<X)$ |
+| `ss_R3()` | $P(Z \lt Y \lt X)$ |
 | `ss_sk()` | $s$-out-of-$k$ system |
 | `ss_cascade()` | Cascade system |
 | `ss_fit()` | Parameter estimation (all methods) |
