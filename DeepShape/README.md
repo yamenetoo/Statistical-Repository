@@ -1,47 +1,133 @@
-# DeepShape Research 0.2.0
+# DeepShape Research
 
-Research software for reference-relative distribution-family novelty, equivalence and redundancy. Not a proof of absolute originality. All search boxes, numerical screens and metrics are explicit; generated constructions are not independent literature claims.
+[English](README.md) · [العربية](README_AR.md) · [فارسی](README_FA.md)
 
-## Install and reproduce
+![Version](https://img.shields.io/badge/version-0.2.0-blue) ![Python](https://img.shields.io/badge/Python-3.10%2B-blue) ![Status](https://img.shields.io/badge/status-research%20prototype-orange)
 
-Python 3.10+:
+**A neuro-symbolic research framework for assessing novelty, equivalence and parameter redundancy in univariate probability distribution families.**
+
+DeepShape separates mathematical identity, distributional distance, shape similarity, statistical detectability and predictive utility. Its purpose is to support researchers and reviewers—not to certify worldwide originality.
+
+[User guide and API examples](docs/USER_GUIDE.md) · [الدليل العربي](docs/USER_GUIDE_AR.md) · [راهنمای فارسی](docs/USER_GUIDE_FA.md)
+
+## What it does
+
+| Component | Current implementation |
+|---|---|
+| Catalogue | 34 original records; expanded pilot produced 339 records (34 original, 53 extra SciPy-native, 252 constructed variants) |
+| Geometry | Robust median/IQR quantile shapes; grid approximation to full CDF distance |
+| Novelty | LNI, FNI, ANI, NCI, RI and empirical coverage curve on finite designs |
+| Identifiability | Local numerical Jacobian rank and PRI |
+| Symbolic AI | Finite template search and SymPy expression verification |
+| Neural retrieval | Hyperspherical autoencoder with reconstruction, metric, ranking, perturbation-invariance and tail losses |
+| Inference | Conditional DKW test, sufficient sample-size bound, fixed-bank Monte Carlo |
+| Global bounds | Conditional Lipschitz branch-and-bound and CDF envelopes |
+| Discovery | Resumable CRAN scanner, Crossref metadata and local formula snippets |
+| Applications | Aircraft air-conditioning failure data, descriptive cross-validation |
+| Outputs | Streamlit, interactive 3D HTML atlas, JSON, PDF and LaTeX |
+
+The 339 records are not 339 distinct published families. Discovery, screening and symbolic search are incomplete by design; mathematical proof requires independent verification of support and domains.
+
+## Quick start
+
+Requirements: Python 3.10+, pip and sufficient disk space. R is optional for verifying trusted installed R distributions; PyTorch is optional.
 
 ```bash
-python -m pip install ".[ml,ui,report,test]"
+git clone --branch research/deepshape-0.2.0 --single-branch https://github.com/yamenetoo/Statistical-Repository.git
+cd Statistical-Repository/DeepShape
+```
+
+### Windows (PowerShell)
+
+```powershell
+python -m venv .venv
+.\.venv\Scripts\python.exe -m pip install --no-cache-dir ".[ui,report,test]"
+.\.venv\Scripts\python.exe -m pytest -q
+.\.venv\Scripts\python.exe -m deepshape.research run --out results_pilot --reps 100
+.\.venv\Scripts\python.exe -m streamlit run app.py
+```
+
+Run from the project directory. Put the virtual environment on a drive with sufficient space. After activation, plain python commands below refer to that environment; otherwise replace python with its full executable path.
+
+### Linux / macOS
+
+```bash
+python3 -m venv .venv
+source .venv/bin/activate
+python -m pip install ".[ui,report,test]"
 python -m pytest -q
-python -m deepshape.research run --out results_v020 --reps 500 --epochs 20 --neural
+python -m deepshape.research run --out results_pilot --reps 100
 python -m streamlit run app.py
 ```
 
-For Windows use a virtual environment on the desired drive and `python -m pip install --no-cache-dir ...`. The optional `ml` extra can be omitted for CPU-only numerical research without PyTorch; omit `--neural` when running. The research command uses Plotly and ReportLab (install `ui,report`).
+For a minimal installation use python -m pip install . (core only). The research pipeline requires the ui and report extras for Plotly and ReportLab.
 
-## Modules
-
-- `catalogue.py`, `expanded.py`: original 34 records plus source-linked SciPy native entries and generator constructions. The screened run produced 339 records (34 originals, 53 additional native entries, 252 constructed variants). Aliases and special cases are intentional; not 339 distinct published families. A finite numerical screening is not mathematical validation of the whole parameter domain.
-- `discovery.py`: current CRAN index and optional archive root/version crawl, resumable downloads and per-record errors. Static source and Rd aliases only; does not execute downloaded R. Use `tools/verify_cran.R` with a trusted installed R package and explicitly supplied parameter values or `verify_candidate` with a trusted Python adapter. The exhaustive online crawl has not been run. Crossref metadata and local equation/CDF/PDF snippet extraction are implemented; mathematical transcription and verification remain necessary.
-- `symbolic.py`: finite template-based discovery of parameter maps, followed by SymPy identity checks. Supports products, quotients, sums, powers, and constants; unresolved does not imply novel. Check domains/support and reverse inclusion separately.
-- `geometry.py`, `assessment.py`, `certify.py`: robust shapes and numerical family indices; conditional global branch-and-bound on compact boxes with a proven Lipschitz constant and evaluation error. Includes KS monotonic envelopes and a worked exponential rate certificate. Generic `Engine` estimates are not certified globally; exact arithmetic assumptions must be independently justified.
-- `neural.py`: five losses (reconstruction, metric, ranking, monotone noise-invariance, tail). Shape standardization provides positive affine invariance. Perturbation training is not a proof of empirical sampling invariance. Held-out-family metrics are pilot experiments, not final comparative research.
-- `experiments.py`: fixed-bank KS/DKW Monte Carlo with Wilson intervals; finite bank is not a continuum of parameters. Predictive utility via common folds and a predefined exponential baseline, descriptive evaluation only for sorted aircraft failures.
-- `atlas.py`, `reporting.py`: interactive three-dimensional projection and PDF/LaTeX/JSON reports. Plotly exports are standalone HTML. App uses Streamlit; automated module tests do not constitute a live UI test.
-
-## Full network workflows (explicit, potentially large)
+## First mathematical assessment
 
 ```bash
-python -m deepshape.research cran --out cran_scan --limit 10
-python -m deepshape.research cran --out cran_scan_full --archives --workers 3
-python -m deepshape.research literature "probability distribution family" --until 2026-12-23 --rows 100 --out literature.json
-python -m deepshape.research extract article.txt --out formulas.json
-python -m deepshape.research catalogue --out catalogue.json
-Rscript tools/verify_cran.R stats norm mean=0 sd=1
+python -m deepshape list
+python -m deepshape proofs
+python -m deepshape assess zubair_exp --refs cegp_exp gamma weibull --metric shape --n 5 --bank 24 --out results/assessment.json
+python -m deepshape rank redundant_exp 1 1
 ```
 
-The full crawl can download many GB and may take substantial time; respect server and licensing policies. Record all inaccessible archives and failed checks. It is not a guarantee of literature coverage. No automatic installation/execution of unknown CRAN packages. Network workflows have not been exhaustively run; R is not installed in the development environment. The extraction tool works on text or LaTeX; convert PDFs to text with an appropriate tool beforehand.
+Zubair-G with an exponential baseline is a known special case of CEGP when its generator exponent equals 2. A small computed distance is numerical evidence; the known symbolic identity provides the mathematical relationship. The redundant exponential example has effective rate alpha × beta and local rank one.
 
-## Legacy API
+## Optional neural experiment
 
-`python -m deepshape list`, `proofs`, `application`, `assess`, `rank`, `validate`, `neural-demo` remain available. Original 0.1.0 examples and tests remain compatible. The separate `deepshape-research` CLI runs the extended workflows.
+```bash
+python -m pip install ".[ml,ui,report,test]"
+python -m deepshape.research run --out results_neural --reps 500 --epochs 20 --seed 42 --neural
+```
 
-## Reproducibility
+The neural model proposes neighbors; it cannot prove equivalence or replace exact mathematical distances. These are pilot settings, not a publication-grade validation.
 
-Pilot results are in `results_v020` in the downloadable archive. The Git source tree excludes bulky generated outputs; rerun the documented command. Seed 42, 500 replications per cell, 20 epochs. Do not treat pilot figures as article-grade validation or superiority over baselines. All novelty claims are relative to the reference catalogue and specified parameter boxes.
+## Catalogue and literature discovery
+
+```bash
+python -m deepshape.research catalogue --out catalogue.json
+python -m deepshape.research cran --out cran_trial --limit 10
+python -m deepshape.research literature "probability distribution family" --rows 30 --out literature.json
+python -m deepshape.research extract article.txt --out formulas.json
+```
+
+For a larger crawl:
+
+```bash
+python -m deepshape.research cran --out cran_full --archives --workers 3
+```
+
+This can consume substantial network, storage and computation. Archived versions of indexed packages are scanned; do not assume all historical packages or all published articles are covered. CRAN static scanning never executes downloaded R code. Crossref candidates and extracted snippets require manual mathematical verification. Use only trusted packages in an isolated R environment.
+
+## Reading the results
+
+| Output | Meaning |
+|---|---|
+| LNI | Nearest reference distance at a given candidate parameter point |
+| FNI | Maximum observed LNI over the candidate design |
+| ANI | Mean LNI over that design |
+| NCI | Fraction of design points with LNI > delta |
+| RI | Fraction with LNI ≤ delta |
+| PRI | Local rank-deficiency ratio, not global identifiability |
+
+The shape metric ignores positive affine transformations. The full metric is a finite-grid approximation to Kolmogorov distance. Both depend on the catalogue and parameter boxes.
+
+## Generated files
+
+The research command writes catalogue.json, monte_carlo.json, predictive.json, symbolic_discovery.json, certificate_demo.json, manifest.json, atlas.html, and assessment/report.{json,pdf,tex}. With --neural it also writes neural.json and encoder.pt. The Git source tree excludes bulky generated outputs; rerun the command locally.
+
+## Scientific status
+
+Pilot experiments do not establish superiority over PCA, direct quantiles or other learned embeddings. CRAN and literature crawling must be run separately; the full crawl, general symbolic discovery, broad benchmarking and full-family inference remain research tasks. The DKW guarantee applies only to i.i.d. complete data with a valid lower bound to the exact reference-set distance. The current Monte Carlo uses a fixed finite bank.
+
+## References and reproducibility
+
+- [CRAN Probability Distributions Task View](https://cran.r-project.org/web/views/Distributions.html)
+- [SciPy statistical distributions](https://docs.scipy.org/doc/scipy/reference/stats.html)
+- [Tahir & Cordeiro: Zubair-G relationship](https://doi.org/10.1007/s40745-019-00204-9)
+- [Wasserstein Wormhole, ICML 2024](https://proceedings.mlr.press/v235/haviv24a.html)
+
+When reporting results, record the Git commit, Python/dependency versions, catalogue sources, bounds, seed, resolution, optimization settings, thresholds and sampling design. Cite original distribution publications; no journal publication or DOI for DeepShape itself is asserted here. For detailed interpretation, API and troubleshooting, see the [user guide](docs/USER_GUIDE.md).
+
+---
+DeepShape Research • v0.2.0 • [Source branch](https://github.com/yamenetoo/Statistical-Repository/tree/research/deepshape-0.2.0/DeepShape)
