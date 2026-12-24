@@ -1,0 +1,25 @@
+name: DeepShape tests
+on:
+  push:
+    paths: ['DeepShape/**', '.github/workflows/deepshape.yml']
+  pull_request:
+    paths: ['DeepShape/**', '.github/workflows/deepshape.yml']
+  workflow_dispatch:
+jobs:
+  tests:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest, macos-latest]
+        python: ['3.10', '3.12']
+    runs-on: ${{ matrix.os }}
+    defaults:
+      run:
+        working-directory: DeepShape
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python }}
+      - run: python -m pip install ".[test,ui,report]"
+      - run: python -m pytest -q
