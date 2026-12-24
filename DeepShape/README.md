@@ -1,8 +1,10 @@
 # DeepShape Research
 
+> **0.3.0 audit update:** [Release notes and updated API](docs/RELEASE_030.md). Numerical screening, conservative FNI bounds, optional neural prioritization of the full bank, Arabic/Persian UI labels and RTL reporting were added. Scientific limitations remain; see release notes.
+
 [English](README.md) · [العربية](README_AR.md) · [فارسی](README_FA.md)
 
-![Version](https://img.shields.io/badge/version-0.2.0-blue) ![Python](https://img.shields.io/badge/Python-3.10%2B-blue) ![Status](https://img.shields.io/badge/status-research%20prototype-orange)
+![Version](https://img.shields.io/badge/version-0.3.0-blue) ![Python](https://img.shields.io/badge/Python-3.10%2B-blue) ![Status](https://img.shields.io/badge/status-research%20prototype-orange)
 
 **A neuro-symbolic research framework for assessing novelty, equivalence and parameter redundancy in univariate probability distribution families.**
 
@@ -33,7 +35,7 @@ The 339 records are not 339 distinct published families. Discovery, screening an
 Requirements: Python 3.10+, pip and sufficient disk space. R is optional for verifying trusted installed R distributions; PyTorch is optional.
 
 ```bash
-git clone --branch research/deepshape-0.2.0 --single-branch https://github.com/yamenetoo/Statistical-Repository.git
+git clone --branch research/deepshape-0.3.0 --single-branch https://github.com/yamenetoo/Statistical-Repository.git
 cd Statistical-Repository/DeepShape
 ```
 
@@ -77,7 +79,7 @@ Zubair-G with an exponential baseline is a known special case of CEGP when its g
 
 ```bash
 python -m pip install ".[ml,ui,report,test]"
-python -m deepshape.research run --out results_neural --reps 500 --epochs 20 --seed 42 --neural
+python -m deepshape.research run --out results_neural --reps 100 --epochs 20 --seed 42 --neural
 ```
 
 The neural model proposes neighbors; it cannot prove equivalence or replace exact mathematical distances. These are pilot settings, not a publication-grade validation.
@@ -130,4 +132,4 @@ Pilot experiments do not establish superiority over PCA, direct quantiles or oth
 When reporting results, record the Git commit, Python/dependency versions, catalogue sources, bounds, seed, resolution, optimization settings, thresholds and sampling design. Cite original distribution publications; no journal publication or DOI for DeepShape itself is asserted here. For detailed interpretation, API and troubleshooting, see the [user guide](docs/USER_GUIDE.md).
 
 ---
-DeepShape Research • v0.2.0 • [Source branch](https://github.com/yamenetoo/Statistical-Repository/tree/research/deepshape-0.2.0/DeepShape)
+DeepShape Research • v0.3.0 • [Source branch](https://github.com/yamenetoo/Statistical-Repository/tree/research/deepshape-0.3.0/DeepShape)

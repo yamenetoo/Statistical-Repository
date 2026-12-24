@@ -39,3 +39,13 @@ def discover_mapping(candidate,reference,x,candidate_parameters,reference_parame
         if proof['identity_verified']:
             return {**proof,'mapping':{str(k):str(v) for k,v in mapping.items()},'trials':trials,'positive_domain_proved':all(not p.is_positive or v.is_positive is True for p,v in mapping.items()),'status':'expression identity verified; verify all support/domain and coverage conditions'}
     return {'identity_verified':False,'mapping':None,'trials':trials,'status':'unresolved; finite symbolic search is incomplete'}
+
+def nested_power_identity(exponents):
+    """Exact power-generator composition on 0<u<1, with positive exponents."""
+    exponents=tuple(exponents)
+    if not exponents or any(a.is_positive is not True for a in exponents): raise ValueError('positive SymPy exponents required')
+    u=s.Symbol('u',positive=True); expression=u
+    for a in reversed(exponents): expression=expression**a
+    effective=s.prod(exponents)
+    residual=s.simplify(s.powdenest(expression,force=False)-u**effective)
+    return {'identity_verified':bool(residual==0),'effective_exponent':str(effective),'residual':str(residual),'scope':'positive exponents and common baseline; endpoints by continuity; not a claim for arbitrary generators'}

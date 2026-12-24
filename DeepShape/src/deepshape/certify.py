@@ -33,11 +33,17 @@ def global_min_bounds(objective,bounds,lipschitz,tol=.001,max_nodes=10000,evalua
     lower=min(best,heap[0][0]) if heap else best
     return {'lower':lower,'upper':best,'gap':best-lower,'argmin_candidate':arg,'evaluations':count,'tolerance_met':best-lower<=tol,'scope':'conditional on proven Lipschitz constant and uniform evaluation-error bound; finite box only'}
 
-def novelty_bounds(intervals,coverage_error=0.):
-    """Intervals for sampled LNI, with a proved candidate-space covering error for FNI."""
+def novelty_bounds(intervals,coverage_error=None):
+    """Conditional bounds from valid LNI intervals; no implicit covering guarantee."""
     a=np.asarray(intervals,float)
-    if a.ndim!=2 or a.shape[1]!=2 or not len(a) or not np.isfinite(a).all() or np.any(a[:,0]>a[:,1]) or not 0<=coverage_error<=1: raise ValueError('invalid intervals')
-    return {'FNI_lower':float(max(0,a[:,0].max())),'FNI_upper':float(min(1,a[:,1].max()+coverage_error)),'design_ANI_lower':float(max(0,a[:,0].mean())),'design_ANI_upper':float(min(1,a[:,1].mean())),'scope':'FNI upper valid only if supplied coverage error is proved; ANI bounds refer to finite design'}
+    if a.ndim!=2 or a.shape[1]!=2 or not len(a) or not np.isfinite(a).all() or np.any(a[:,0]>a[:,1]) or np.any((a<0)|(a>1)):
+        raise ValueError('invalid LNI intervals')
+    if coverage_error is not None and (not np.isfinite(coverage_error) or not 0<=coverage_error<=1):
+        raise ValueError('invalid coverage error')
+    return {'FNI_lower':float(a[:,0].max()),'FNI_upper':1. if coverage_error is None else float(min(1,a[:,1].max()+coverage_error)),
+            'coverage_error':coverage_error,'nontrivial_upper_conditional':coverage_error is not None,
+            'design_ANI_lower':float(a[:,0].mean()),'design_ANI_upper':float(a[:,1].mean()),
+            'scope':'conditional on valid LNI intervals; without a proved covering error only the trivial upper bound 1 is reported; ANI is a finite-design mean'}
 
 def certified_exponential_distance(candidate,rate_bounds=(.25,4.),k=999,tol=.005,max_nodes=5000,*,evaluation_error=0.):
     """Illustrative conditional KS infimum certificate against a compact exponential-rate family.

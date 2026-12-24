@@ -62,3 +62,19 @@ def evaluate(model,engine,held_out,k=5):
         truth=np.sqrt(np.mean((qref-qi)**2,axis=1)); approx=np.linalg.norm(zref-zi,axis=1)/2
         target=nref[np.argmin(truth)]; ranked=list(dict.fromkeys(nref[np.argsort(approx)])); recalls.append(target in ranked[:k]); errors.extend((truth-approx)**2)
     return {'held_out_points':int(held.sum()),'family_recall_at_k':float(np.mean(recalls)),'k':k,'pairwise_rmse':float(np.sqrt(np.mean(errors))),'scope':'held-out query families vs training-family bank; family-generator leakage not yet audited'}
+
+def benchmark_retrieval(model,engine,held_out,k=3):
+    """Compare direct quantiles, unwhitened PCA and neural retrieval on the same split."""
+    names,q=bank_arrays(engine); held=np.isin(names,list(held_out)); ref=~held
+    if not held.any() or not ref.any() or k<1: raise ValueError('nonempty holdout and reference required')
+    r,t=q[ref].astype(float),q[held].astype(float); labels=names[ref]
+    mean=r.mean(0); _,_,basis=np.linalg.svd(r-mean,full_matrices=False)
+    basis=basis[:model.latent]; pca_r=(r-mean)@basis.T; pca_t=(t-mean)@basis.T
+    neural_r,neural_t=embed(model,r),embed(model,t); scores={n:[] for n in ('direct','pca','neural')}; errors={n:[] for n in scores}
+    for i,query in enumerate(t):
+        truth=np.linalg.norm(r-query,axis=1)/np.sqrt(engine.k)
+        truth_name=labels[np.argmin(truth)]
+        approximations={'direct':truth,'pca':np.linalg.norm(pca_r-pca_t[i],axis=1)/np.sqrt(engine.k),'neural':np.linalg.norm(neural_r-neural_t[i],axis=1)/2}
+        for name,d in approximations.items():
+            ordered=list(dict.fromkeys(labels[np.argsort(d)])); scores[name].append(truth_name in ordered[:k]); errors[name].extend((d-truth)**2)
+    return {'models':[{'method':n,'family_recall_at_k':float(np.mean(scores[n])),'pairwise_rmse':float(np.sqrt(np.mean(errors[n])))} for n in scores],'k':k,'held_out_points':int(held.sum()),'pca_components':len(basis),'scope':'same held-out queries and bank; PCA fitted on reference bank only; direct is exact for this finite grid, not a global family solution; generator leakage not audited'}

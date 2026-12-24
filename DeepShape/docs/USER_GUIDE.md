@@ -1,8 +1,10 @@
 # DeepShape — User guide and research manual
 
+> **0.3.0 audit update:** [Release notes and updated API](RELEASE_030.md). Numerical screening, conservative FNI bounds, optional neural prioritization of the full bank, Arabic/Persian UI labels and RTL reporting were added. Scientific limitations remain; see release notes.
+
 [English](USER_GUIDE.md) · [العربية](USER_GUIDE_AR.md) · [فارسی](USER_GUIDE_FA.md) · [Project README](../README.md)
 
-**Scope:** v0.2.0, continuous univariate probability distributions. This guide describes the existing implementation, not a claim that the full proposed research programme has been completed.
+**Scope:** v0.3.0, continuous univariate probability distributions. This guide describes the existing implementation, not a claim that the full proposed research programme has been completed.
 
 ## 1. Getting started
 
@@ -49,7 +51,7 @@ flowchart TD
 | reporting.py / research.py | Reports and reproducible pipeline |
 | app.py | Streamlit user interface |
 
-The optional neural retrieval API and numerical Engine are separate: Engine.assess currently searches its supplied reference banks directly and optionally refines candidates. The neural experiment does not automatically replace that search.
+Engine optionally accepts a neural model to prioritize reference families. By default every supplied reference family is still searched and optionally refined; shortlist_only=True is approximate.
 
 ## 3. Evaluate a known family
 
@@ -213,7 +215,7 @@ The real-data example uses 12 sorted aircraft air-conditioning failure intervals
 ```bash
 python -m pip install ".[ml,ui,report,test]"
 python -m pytest -q
-python -m deepshape.research run --out results_v020 --reps 500 --epochs 20 --seed 42 --neural
+python -m deepshape.research run --out results_v030 --reps 100 --epochs 20 --seed 42 --neural
 python -m streamlit run app.py
 ```
 
@@ -231,7 +233,7 @@ python -m streamlit run app.py
 | atlas.html | Standalone interactive Plotly plot |
 | neural.json and encoder.pt | Optional neural history, evaluation and checkpoint |
 
-The research run assesses a small selected reference library, not every expanded catalogue record. Running it with more replications or epochs alone does not create a publication-grade benchmark. Save new output directories to avoid overwriting runs. The PDF/LaTeX exports are English in this release; documentation translations do not localize the software UI.
+The research run assesses a small selected reference library, not every expanded catalogue record. Running it with more replications or epochs alone does not create a publication-grade benchmark. Save new output directories to avoid overwriting runs. English, Arabic and Persian report labels are available; Arabic/Persian PDF requires XeLaTeX and a compatible installed font. JSON keys stay English.
 
 ## 12. Troubleshooting and publication checklist
 

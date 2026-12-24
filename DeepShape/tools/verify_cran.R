@@ -14,6 +14,12 @@ if (length(args)>2) for (a in args[-c(1,2)]) {
 d <- getExportedValue(pkg,paste0('d',suffix)); p <- getExportedValue(pkg,paste0('p',suffix)); q <- getExportedValue(pkg,paste0('q',suffix))
 u <- (seq_len(199)-.5)/199
 x <- do.call(q,c(list(u),pars)); cdf <- do.call(p,c(list(x),pars)); pdf <- do.call(d,c(list(x),pars))
-err <- max(abs(cdf-u)); ok <- all(is.finite(x)) && all(is.finite(pdf)) && all(pdf>=0) && all(diff(x)>=0) && err<1e-5
+err <- max(abs(cdf-u)); ok <- all(is.finite(x)) && all(is.finite(cdf)) && all(is.finite(pdf)) && all(pdf>=0) && all(cdf>=0 & cdf<=1) && all(diff(x)>0) && all(diff(cdf)>=-1e-12) && err<1e-5
+mass <- NA_real_
+if (ok) {
+  mass <- tryCatch(integrate(function(z) do.call(d,c(list(z),pars)), lower=-Inf, upper=Inf, rel.tol=1e-5, subdivisions=1000L)$value, error=function(e) NA_real_)
+  ok <- is.finite(mass) && abs(mass-1)<2e-3
+}
+cat(sprintf('pdf_integral_estimate=%s; numerical screen only\n',format(mass,digits=12)))
 cat(sprintf('package=%s suffix=%s version=%s passed=%s cdf_ppf_error=%.12g\n',pkg,suffix,packageVersion(pkg),ok,err))
 if (!ok) quit(status=1)

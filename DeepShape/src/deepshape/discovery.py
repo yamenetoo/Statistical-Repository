@@ -1,5 +1,5 @@
 """CRAN and literature discovery. Network actions are explicit, bounded and resumable."""
-import gzip,json,re,tarfile,time
+import gzip,json,re,tarfile,time,os,tempfile
 from pathlib import Path
 from urllib.request import urlopen,Request
 from urllib.parse import urlencode
@@ -11,6 +11,15 @@ def fetch(url,limit=40_000_000,timeout=45):
         data=r.read(limit+1)
     if len(data)>limit: raise ValueError('download exceeds size limit')
     return data
+
+def atomic_write(path,data):
+    path=Path(path)
+    fd,tmp=tempfile.mkstemp(prefix=path.name+'.',suffix='.tmp',dir=path.parent)
+    try:
+        with os.fdopen(fd,'wb') as stream: stream.write(data)
+        os.replace(tmp,path)
+    finally:
+        if os.path.exists(tmp): os.unlink(tmp)
 
 def index_records(raw):
     if raw[:2]==b'\x1f\x8b': raw=gzip.decompress(raw)
@@ -60,15 +69,24 @@ def scan_cran(output,limit=None,workers=3,mirror=CRAN,archives=False):
             except Exception as e: out.append({'package':pkg,'archive_index_error':str(e)})
         for name,base in names:
             p=cache/name; record=output/(name+'.json')
-            if record.exists(): out.append(json.loads(record.read_text())); continue
+            if record.exists():
+                try:
+                    cached=json.loads(record.read_text())
+                    if not isinstance(cached,dict) or 'candidates' not in cached: raise ValueError('invalid cache record')
+                    out.append(cached); continue
+                except (ValueError,OSError) as exc:
+                    out.append({'package':pkg,'archive':name,'cache_warning':str(exc)})
             try:
-                if not p.exists(): p.write_bytes(fetch(base+name))
-                r=scan_archive(p); r['source']=base+name
-                record.write_text(json.dumps(r,indent=2)); out.append(r)
+                if not p.exists(): atomic_write(p,fetch(base+name))
+                try: r=scan_archive(p)
+                except (tarfile.TarError,EOFError,OSError):
+                    atomic_write(p,fetch(base+name)); r=scan_archive(p)
+                r['source']=base+name
+                atomic_write(record,json.dumps(r,indent=2).encode('utf8')); out.append(r)
             except Exception as e: out.append({'package':pkg,'archive':name,'error':str(e)})
         return out
     with ThreadPoolExecutor(max_workers=max(1,min(workers,6))) as pool: result=[x for group in pool.map(task,rows) for x in group]
-    report={'index_packages':len(rows),'archive_records':len(result),'current_index_total':index_count,'archive_listing_error':archive_listing_error,'scope':'current CRAN index; archive root and archived versions if requested; inspect error records and archive_listing_error for incomplete coverage','records':result}; (output/'scan.json').write_text(json.dumps(report,indent=2)); return report
+    report={'index_packages':len(rows),'archive_records':len(result),'current_index_total':index_count,'archive_listing_error':archive_listing_error,'scope':'current CRAN index; archive root and archived versions if requested; inspect error records and archive_listing_error for incomplete coverage','records':result}; atomic_write(output/'scan.json',json.dumps(report,indent=2).encode('utf8')); return report
 
 def verify_candidate(dist,params,k=199):
     """Numerically screen a trusted Python adapter, not downloaded executable R code."""

@@ -1,10 +1,12 @@
 # DeepShape Research — مستندات فارسی
 
+> **به‌روزرسانی 0.3.0:** [تغییرات و API جدید](docs/RELEASE_030_FA.md). غربالگری قوی‌تر، کران محافظه‌کارانه FNI، اولویت‌بندی عصبی اختیاری در بانک کامل و گزارش و رابط چندزبانه اضافه شد. محدودیت‌های علمی در یادداشت نسخه آمده‌اند.
+
 [English](README.md) · [العربية](README_AR.md) · [فارسی](README_FA.md)
 
 **چارچوب پژوهشی عصبی‌ـ‌نمادین برای ارزیابی نوآوری، هم‌ارزی و افزونگی پارامتری در خانواده‌های توزیع احتمال پیوسته تک‌متغیره.**
 
-نسخه 0.2.0 | Python 3.10 یا جدیدتر | نمونه اولیه پژوهشی.
+نسخه 0.3.0 | Python 3.10 یا جدیدتر | نمونه اولیه پژوهشی.
 
 [راهنمای جامع کاربر و روش‌شناسی](docs/USER_GUIDE_FA.md) · [English guide](docs/USER_GUIDE.md) · [الدليل العربي](docs/USER_GUIDE_AR.md)
 
@@ -35,7 +37,7 @@
 پیش‌نیاز: Python 3.10 یا جدیدتر، pip و فضای ذخیره‌سازی کافی. PyTorch و R برای هسته ریاضی الزامی نیستند.
 
 ```bash
-git clone --branch research/deepshape-0.2.0 --single-branch https://github.com/yamenetoo/Statistical-Repository.git
+git clone --branch research/deepshape-0.3.0 --single-branch https://github.com/yamenetoo/Statistical-Repository.git
 cd Statistical-Repository/DeepShape
 ```
 
@@ -79,7 +81,7 @@ python -m deepshape rank redundant_exp 1 1
 
 ```bash
 python -m pip install ".[ml,ui,report,test]"
-python -m deepshape.research run --out results_neural --reps 500 --epochs 20 --seed 42 --neural
+python -m deepshape.research run --out results_neural --reps 100 --epochs 20 --seed 42 --neural
 ```
 
 شبکه برای پیشنهاد نزدیک‌ترین خانواده‌ها طراحی شده است، نه اثبات هم‌ارزی. نتایج آزمایشی اولیه برای ادعای برتری عمومی کافی نیست.
@@ -132,4 +134,4 @@ DeepShape نوآوری مطلق را تضمین نمی‌کند. بهینه‌س
 برای بازتولیدپذیری، نسخه کد و وابستگی‌ها، منابع، دامنه‌های پارامتر، بذر تصادفی، تفکیک شبکه، آستانه و تنظیمات بهینه‌سازی را ثبت کنید. برای مثال‌های API و توضیح روش‌ها به [راهنمای جامع فارسی](docs/USER_GUIDE_FA.md) مراجعه کنید.
 
 ---
-DeepShape Research • v0.2.0 • [Source branch](https://github.com/yamenetoo/Statistical-Repository/tree/research/deepshape-0.2.0/DeepShape)
+DeepShape Research • v0.3.0 • [Source branch](https://github.com/yamenetoo/Statistical-Repository/tree/research/deepshape-0.3.0/DeepShape)

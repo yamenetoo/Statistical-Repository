@@ -14,3 +14,8 @@ def local_rank(family,theta,x=None,rtol=1e-6):
     A=np.array(J).T*np.array([b-a for a,b in family.bounds]); s=np.linalg.svd(A,compute_uv=False)
     r=int(np.sum(s>rtol*s[0])) if s[0]>0 else 0
     return {'rank':r,'PRI_local':1-r/p,'singular_values':s.tolist(),'rtol':rtol,'scope':'finite-difference local rank diagnostic; not global identifiability proof'}
+
+def rank_profile(family,n=16,seed=42,rtol=1e-6):
+    """Sample local ranks across the configured box; not global injectivity evidence."""
+    rows=[{'theta':list(map(float,t)),**local_rank(family,t,rtol=rtol)} for t in family.sample(n,seed)]
+    return {'points':rows,'max_observed_rank':max(r['rank'] for r in rows),'scope':'sampled numerical local rank diagnostics; global identifiability remains unresolved'}

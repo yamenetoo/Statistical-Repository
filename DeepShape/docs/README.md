@@ -1,8 +1,10 @@
 # DeepShape — Documentation
 
+> **0.3.0 audit update:** [Release notes and updated API](RELEASE_030.md). Numerical screening, conservative FNI bounds, optional neural prioritization of the full bank, Arabic/Persian UI labels and RTL reporting were added. Scientific limitations remain; see release notes.
+
 [English](README.md) · [العربية](README_AR.md) · [فارسی](README_FA.md)
 
-Welcome to the documentation for DeepShape v0.2.0, a research prototype for assessing reference-relative novelty, equivalence and parameter redundancy in continuous univariate probability distribution families.
+Welcome to the documentation for DeepShape v0.3.0, a research prototype for assessing reference-relative novelty, equivalence and parameter redundancy in continuous univariate probability distribution families.
 
 ## Choose your language
 
@@ -29,6 +31,6 @@ python -m streamlit run app.py
 
 PyTorch is optional. See the language-specific guides for Windows setup, neural experiments and interpretation of results.
 
-**Scientific scope:** the package does not prove absolute originality. Numerical scores depend on finite parameter designs, the reference catalogue and approximation accuracy. Documentation is multilingual; the application and generated scientific reports remain English in this release.
+**Scientific scope:** the package does not prove absolute originality. Numerical scores depend on finite parameter designs, the reference catalogue and approximation accuracy. The UI has multilingual labels and report translations; Arabic/Persian PDF requires XeLaTeX and a compatible font.
 
 [Back to the project](../README.md)
