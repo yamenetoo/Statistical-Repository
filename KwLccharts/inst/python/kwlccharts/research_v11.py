@@ -235,7 +235,7 @@ def guarantee(c,t):
             counts+=np.searchsorted(ref,lo,"left")+z-np.searchsorted(ref,hi,"right")
         rates[j]=counts/c["inner_M"]
     with np.errstate(divide="ignore"): arls=1/rates
-    selected={}
+    selected={"unadjusted":d.k}
     for mode,q,target in (("median",.5,370),("guaranteed",1-c["calibration_coverage"],200)):
         idx=max(0,int(np.ceil(q*c["R"]-1e-12))-1)
         eligible=ks[np.sort(arls,axis=0)[idx]>=target]
@@ -257,9 +257,10 @@ def guarantee(c,t):
     # half to an outer binomial bound. Bonferroni across the planned histories.
     eps=c["certificate_error"]/(2*c["reps"])
     for mode,k in selected.items():
-        target=200 if mode=="guaranteed" else 370
+        target=200  # Table 9 compares P(CARL < 200) for ALL designs.
         row=dict(theta=p[0],a=p[1],b=p[2],n=n,phase1=N,replicate=i,mode=mode,
-                 feasible=k is not None,fit_boundary=fit.boundary,R=c["R"],inner_M=c["inner_M"],B=d.B)
+                 feasible=k is not None,fit_boundary=fit.boundary,R=c["R"],inner_M=c["inner_M"],B=d.B,
+                 calibration_target=370 if mode=="median" else 200 if mode=="guaranteed" else None)
         if k is None:
             row.update(failed=True,uncertain=False,screen_fail=True,reason="no_attainable_rank")
         else:
@@ -309,7 +310,7 @@ def expected_rows(c,t):
     k=t[0]
     if k in ("known","estimated"): return len(FAST)*len(c["shifts"])
     if k in ("fr_known","fr_estimated"): return len(ALL)*len(c["shifts"])
-    if k=="guarantee": return 2
+    if k=="guarantee": return 3
     if k=="drift": return len(FAST)*min(c["drift_block"],c["horizon"]-t[-1]+1)
     if k in ("rank","fr_rank"): return c["rank_MC"]+1
     if k in ("weibull","fr_weibull"): return len(ALL if k=="fr_weibull" else FAST)*(len(c["shifts"])+1)
@@ -322,8 +323,8 @@ def valid(root,c,t,runhash):
         return x["runhash"]==runhash and x["task"]==t and len(x["rows"])==expected_rows(c,t)
     except (OSError,ValueError,KeyError,TypeError): return False
 
-def run(root,c,stage,runhash,workers,shard,shards,max_tasks,tax_path):
-    plan=[t for j,t in enumerate(tasks(c,stage)) if j%shards==shard]
+def run(root,c,stage,runhash,workers,shard,shards,max_tasks,tax_path,task_kind=None):
+    plan=[t for j,t in enumerate(tasks(c,stage)) if j%shards==shard and (task_kind is None or t[0]==task_kind)]
     missing=[t for t in plan if not valid(root,c,t,runhash)]
     print(f"{stage} shard {shard}/{shards}: {len(plan)-len(missing)}/{len(plan)} valid; {len(missing)} pending",flush=True)
     todo=missing[:max_tasks] if max_tasks else missing
@@ -372,11 +373,13 @@ def outer_summary(rows,c):
         upper=1. if screened==N else float(stats.beta.ppf(1-c["certificate_error"]/2,screened+1,N-screened))
         lo,hi=charts.binomial_ci(fail,N)
         # Fixed planned replicate count; no optional stopping certification.
+        usable=sorted(r["arl"] for r in rs if r["feasible"])
+        med=usable[(len(usable)-1)//2] if usable else None
         full=N==c["reps"]; cert=full and key[-1]=="guaranteed" and upper<=1-c["coverage"] and c["profile"]=="research"
         out.append(dict(zip(("theta","a","b","n","phase1","mode"),key),replications=N,
                         planned=c["reps"],failures=fail,rate=fail/N,ci_lo=lo,ci_hi=hi,
                         screened_failures=screened,upper_with_MC=upper,infeasible=sum(not r["feasible"] for r in rs),
-                        ambiguous=sum(r["uncertain"] for r in rs),scenario_complete=full,
+                        ambiguous=sum(r["uncertain"] for r in rs),median_CARL_feasible=med,scenario_complete=full,
                         meets_per_scenario_bound=cert))
     return out
 
@@ -456,6 +459,7 @@ def main():
     a.add_argument("--workers",type=int,default=1); a.add_argument("--shard",type=int,default=0)
     a.add_argument("--shards",type=int,default=1); a.add_argument("--max-tasks",type=int,default=0)
     a.add_argument("--tax-csv",type=Path)
+    a.add_argument("--task-kind",choices=("fr_known","fr_estimated","fr_rank","fr_weibull"))
     a.add_argument("--audit-stages",nargs="+",choices=STAGES,default=list(STAGES))
     args=a.parse_args()
     if args.workers<1 or not 0<=args.shard<args.shards or args.max_tasks<0: a.error("invalid worker settings")
@@ -475,6 +479,6 @@ def main():
         audit(root,c,runhash,args.audit_stages); return
     if args.stage=="tax" and taxhash is None: a.error("original --tax-csv is required")
     result=numerical_check(); atomic(root/"numerical_check.json",result)
-    run(root,c,args.stage,runhash,args.workers,args.shard,args.shards,args.max_tasks,args.tax_csv)
+    run(root,c,args.stage,runhash,args.workers,args.shard,args.shards,args.max_tasks,args.tax_csv,args.task_kind)
 
 if __name__=="__main__": main()
