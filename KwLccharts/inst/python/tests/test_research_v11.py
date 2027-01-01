@@ -15,6 +15,13 @@ class ResearchV11Tests(unittest.TestCase):
         self.assertEqual(len(list(v.tasks(c,"drift"))),1)
         t=list(v.tasks(c,"fr"))
         self.assertTrue(any(x[0]=="fr_weibull" for x in t))
+    def test_rank_theory_and_percentile(self):
+        c=v.cfg("smoke",{})
+        rows=v.execute(c,["rank",0,5,"SA",.05],None)["rows"]
+        self.assertEqual(len(rows),c["rank_MC"]+1)
+        self.assertEqual(rows[-1]["average_scale"],"percentile")
+        self.assertAlmostEqual(rows[-1]["LCL"],np.mean([r["LCL"] for r in rows[:-1]]))
+        self.assertAlmostEqual(v.resolution_theory()[0]["expected_conditional_ARL"],300.)
     def test_rng(self):
         np.testing.assert_array_equal(v.rng(1,"a",2).random(10),v.rng(1,"a",2).random(10))
         self.assertFalse(np.array_equal(v.rng(1,"a",2).random(10),v.rng(1,"a",3).random(10)))

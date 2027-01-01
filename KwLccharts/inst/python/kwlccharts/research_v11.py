@@ -382,7 +382,14 @@ def expected_rows(c,t):
 def valid(root,c,t,runhash):
     try:
         x=read(target_path(root,t))
-        return x["runhash"]==runhash and x["task"]==t and len(x["rows"])==expected_rows(c,t)
+        if x["runhash"]!=runhash or x["task"]!=t or len(x["rows"])!=expected_rows(c,t): return False
+        for r in x["rows"]:
+            if r.get("task_kind")!=t[0]: return False
+            if "hits" in r:
+                h,m=r["hits"],r["trials"]
+                if not isinstance(h,int) or not isinstance(m,int) or not 0<=h<=m or m<1: return False
+                if not math.isclose(r["p"],h/m,rel_tol=1e-12,abs_tol=1e-15): return False
+        return True
     except (OSError,ValueError,KeyError,TypeError): return False
 
 def run(root,c,stage,runhash,workers,shard,shards,max_tasks,tax_path,task_kind=None):
@@ -397,7 +404,9 @@ def run(root,c,stage,runhash,workers,shard,shards,max_tasks,tax_path,task_kind=N
         for row in result["rows"]: row["task_kind"]=t[0]
         atomic(target_path(root,t),result)
         print(f"saved {task_id(t)} ({result['seconds']:.2f}s)",flush=True)
+    failures=[]
     def fail(t,e):
+        failures.append(task_id(t))
         atomic(root/"errors"/(task_id(t)+".json"),{"task":t,"error":repr(e),"runhash":runhash})
         print(f"FAILED {task_id(t)}: {e}",flush=True)
     if workers==1:
@@ -423,6 +432,7 @@ def run(root,c,stage,runhash,workers,shard,shards,max_tasks,tax_path,task_kind=N
                     add()
     remaining=sum(not valid(root,c,t,runhash) for t in plan)
     print(f"{stage}: {remaining} pending in this shard; failed tasks are retried on rerun.",flush=True)
+    if failures: raise RuntimeError(f"{len(failures)} tasks failed; inspect errors/ and rerun.")
 
 def outer_summary(rows,c):
     groups={}
@@ -450,7 +460,8 @@ def audit(root,c,runhash,stage_list):
     if "rank" in stage_list: studies.write_rows(root/"merged"/"rank_resolution_theory.csv",resolution_theory())
     for stage in stage_list:
         plan=list(tasks(c,stage)); good=[t for t in plan if valid(root,c,t,runhash)]
-        missing=[task_id(t) for t in plan if t not in good] if len(good)<100 else [task_id(t) for t in plan if not valid(root,c,t,runhash)]
+        good_ids={task_id(t) for t in good}
+        missing=[task_id(t) for t in plan if task_id(t) not in good_ids]
         report[stage]={"planned":len(plan),"complete":len(good),"missing":missing}
         if not good: continue
         if stage=="tax":
