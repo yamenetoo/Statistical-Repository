@@ -1,3 +1,9 @@
+# Recommended single notebook — V1.2
+
+[Open KwL_All_In_One in Colab](https://colab.research.google.com/github/yamenetoo/Statistical-Repository/blob/main/KwLccharts/notebooks/reviewer_v11/KwL_All_In_One.ipynb). Run all with defaults. It validates the analytical profile score and fits, then repeats one FR benchmark with the original benchmark B/M and seed. It stores results in revision_v12/benchmark_v12, never modifies V1.1. The notebook stops before simulation if numerical validation fails. Optional research/fast studies and full FR grid remain disabled until a budget is chosen. The old V1.1 notebook is preserved at commit 76d57e7a180242c4401f6fe5dfcd0b4e6c5078cb.
+
+---
+
 # KwLccharts reviewer research edition 1.1
 
 Submission 18584. Additive research runner; existing package 1.0.0 API, original notebook, and Drive revision_v2 data are preserved.
