@@ -2,7 +2,11 @@
 
 Submission 18584. Additive research runner; existing package 1.0.0 API, original notebook, and Drive revision_v2 data are preserved.
 
-## Start in Colab
+## Recommended: single Colab notebook
+
+[Open KwL_All_In_One in Colab](https://colab.research.google.com/github/yamenetoo/Statistical-Repository/blob/main/KwLccharts/notebooks/reviewer_v11/KwL_All_In_One.ipynb). Run all with the default benchmark plan. The notebook handles setup, plan recovery, checks, fast experiments, optional FR/tax and audit in one session. It retains existing checkpoints. FR and tax are disabled by default; enable them in their own cells. The seven separate notebooks below are retained for optional distributed execution, not required.
+
+## Alternative: distributed Colab workers
 Open 00_Setup.ipynb first. Use benchmark_v11 and profile benchmark. Run the existing tests, numerical equivalence check and minimal smoke tasks. Then run the workers 01–06 with identical RUN_ID. For a full study create a new RUN_ID and plan (profile research) only after inspecting benchmark times and results. Do not mix runs or run duplicate shards concurrently. Tax CSV, if present, must stay unchanged. No GPU is required.
 
 | Worker | Purpose |
