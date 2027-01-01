@@ -159,6 +159,9 @@ def tasks(c,stage):
                 for ri,rate in enumerate(c["rates"]):
                     for start in range(1,c["horizon"]+1,c["drift_block"]):
                         yield ["drift",mi,n,ri,start]
+    if stage=="fr":
+        for n in (4,6): yield ["fr_rank",0,n,"FR"]
+        for j in range(2): yield ["fr_weibull",j]
     if stage=="rank":
         for n in (4,5,6):
             for m in ("SA",): yield ["rank",0,n,m]
@@ -288,11 +291,13 @@ def execute(c,t,tax_path):
     if kind in ("known","estimated","fr_known","fr_estimated"): rows=comparison(c,t)
     elif kind=="guarantee": rows=guarantee(c,t)
     elif kind=="drift": rows=drift(c,t)
-    elif kind=="rank":
-        # Reference audit includes independent evaluations and the mean-limit chart.
-        rows=studies.rank_audit(tuple(c["models"][0]),t[2],design(c),c["M"],g,c["rank_MC"],t[3])
-    elif kind=="weibull":
-        rows=studies.weibull_comparison((1.5,.8)[t[1]],5,design(c),c["M"],g,shifts=c["shifts"],methods=FAST)
+    elif kind in ("rank","fr_rank"):
+        fr=kind=="fr_rank"
+        rows=studies.rank_audit(tuple(c["models"][0]),t[2],design(c,fr),c["fr_M"] if fr else c["M"],g,c["rank_MC"],t[3])
+    elif kind in ("weibull","fr_weibull"):
+        fr=kind=="fr_weibull"
+        rows=studies.weibull_comparison((1.5,.8)[t[1]],5,design(c,fr),c["fr_M"] if fr else c["M"],g,shifts=c["shifts"],methods=ALL if fr else FAST)
+        for row in rows: row.update(B=design(c,fr).B,k=design(c,fr).k)
     elif kind=="tax":
         with open(tax_path,newline="") as f: values=[float(r["revenue"]) for r in csv.DictReader(f)]
         if len(values)!=59: raise ValueError("expected 59 original observations")
@@ -306,8 +311,8 @@ def expected_rows(c,t):
     if k in ("fr_known","fr_estimated"): return len(ALL)*len(c["shifts"])
     if k=="guarantee": return 2
     if k=="drift": return len(FAST)*min(c["drift_block"],c["horizon"]-t[-1]+1)
-    if k=="rank": return c["rank_MC"]+1
-    if k=="weibull": return len(FAST)*(len(c["shifts"])+1)
+    if k in ("rank","fr_rank"): return c["rank_MC"]+1
+    if k in ("weibull","fr_weibull"): return len(ALL if k=="fr_weibull" else FAST)*(len(c["shifts"])+1)
     if k=="tax": return 1
     raise ValueError(k)
 
@@ -326,6 +331,7 @@ def run(root,c,stage,runhash,workers,shard,shards,max_tasks,tax_path):
     def save(t,result):
         if result["task"]!=t or len(result["rows"])!=expected_rows(c,t): raise RuntimeError("invalid task result")
         result["runhash"]=runhash
+        for row in result["rows"]: row["task_kind"]=t[0]
         atomic(target_path(root,t),result)
         print(f"saved {task_id(t)} ({result['seconds']:.2f}s)",flush=True)
     def fail(t,e):
@@ -400,17 +406,42 @@ def audit(root,c,runhash,stage_list):
                     expected=r["t"]+1
             studies.write_rows(root/"merged"/"drift.csv",rows); continue
         # Stream raw rows to avoid keeping all estimated comparison records in memory.
-        fields={}; summary_rows=[]
+        fields={}; summary_rows=[]; paired={}; moments={}
         for t in good:
-            for r in read(target_path(root,t))["rows"]:
+            block=read(target_path(root,t))["rows"]
+            for r in block:
                 for k in r: fields[k]=None
                 if stage=="guarantee": summary_rows.append(r)
+            if t[0] in ("estimated","fr_estimated"):
+                sa={r["delta"]:r["p"] for r in block if r["method"]=="SA"}
+                for r in block:
+                    key=tuple(r[k] for k in ("theta","a","b","n","phase1","method","delta","design_source"))
+                    v=moments.setdefault(key,[0,0.,0.,0,0])
+                    p=r["p"]; v[0]+=1; v[1]+=p; v[2]+=p*p; v[3]+=int(p==0); v[4]+=int(p>.005)
+                    if r["method"]!="SA":
+                        z=p-sa[r["delta"]]; q=paired.setdefault(key,[0,0.,0.]); q[0]+=1; q[1]+=z; q[2]+=z*z
         p=root/"merged"/(stage+".csv"); p.parent.mkdir(parents=True,exist_ok=True); tmp=p.with_suffix(".tmp")
         with tmp.open("w",newline="",encoding="utf-8") as f:
             w=csv.DictWriter(f,fieldnames=list(fields)); w.writeheader()
             for t in good: w.writerows(read(target_path(root,t))["rows"])
         tmp.replace(p)
         if stage=="guarantee": studies.write_rows(root/"merged"/"guarantee_summary.csv",outer_summary(summary_rows,c))
+        if moments:
+            summary=[]
+            for key,(n,total,ss,zero,bad) in moments.items():
+                mean=total/n
+                se=math.sqrt(max(0.,ss-total*total/n)/(n-1)/n) if n>1 else math.nan
+                z=stats.t.ppf(.975,n-1) if n>1 else math.nan
+                row=dict(zip(("theta","a","b","n","phase1","method","delta","design_source"),key),
+                         replications=n,mean_p=mean,mean_p_lo=max(0.,mean-z*se) if n>1 else None,
+                         mean_p_hi=min(1.,mean+z*se) if n>1 else None,reciprocal_mean_p=1/mean if mean else math.inf,
+                         zero_alarm_fraction=zero/n,arl_below_200_fraction=bad/n)
+                if key in paired:
+                    m,a,b=paired[key]; d=a/m; sd=math.sqrt(max(0.,b-a*a/m)/(m-1)/m) if m>1 else math.nan
+                    q=stats.t.ppf(.975,m-1) if m>1 else math.nan
+                    row.update(p_difference_vs_SA=d,paired_ci_lo=d-q*sd if m>1 else None,paired_ci_hi=d+q*sd if m>1 else None)
+                summary.append(row)
+            studies.write_rows(root/"merged"/(stage+"_summary.csv"),summary)
     atomic(root/"audit.json",{"runhash":runhash,"profile":c["profile"],"publication_ready":False,
                                "all_selected_complete":all(x["complete"]==x["planned"] for x in report.values()),"stages":report})
     for s,r in report.items(): print(f"{s}: {r['complete']}/{r['planned']}",flush=True)
