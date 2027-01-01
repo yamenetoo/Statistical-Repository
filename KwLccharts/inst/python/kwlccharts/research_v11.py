@@ -12,7 +12,8 @@ import time
 from pathlib import Path
 from concurrent.futures import ProcessPoolExecutor, wait, FIRST_COMPLETED
 import numpy as np
-from scipy import stats
+from scipy import stats, optimize
+from dataclasses import replace
 from . import core, charts, studies
 
 VERSION = "1.1-research"
@@ -159,12 +160,15 @@ def tasks(c,stage):
                 for ri,rate in enumerate(c["rates"]):
                     for start in range(1,c["horizon"]+1,c["drift_block"]):
                         yield ["drift",mi,n,ri,start]
-    if stage=="fr":
-        for n in (4,6): yield ["fr_rank",0,n,"FR"]
-        for j in range(2): yield ["fr_weibull",j]
-    if stage=="rank":
-        for n in (4,5,6):
-            for m in ("SA",): yield ["rank",0,n,m]
+    if stage in ("rank","fr"):
+        kind="fr_rank" if stage=="fr" else "rank"
+        method="FR" if stage=="fr" else "SA"
+        scenarios=[(0,n) for n in (4,5,6)]
+        if len(c["models"])>1: scenarios.append((1,5))
+        for mi,n in scenarios:
+            for u in (.05,.10): yield [kind,mi,n,method,u]
+        if stage=="fr":
+            for j in range(2): yield ["fr_weibull",j]
     if stage=="weibull":
         for j in range(2): yield ["weibull",j]
     if stage=="tax": yield ["tax",0]
@@ -286,6 +290,65 @@ def drift(c,t):
             rows.append(dict(theta=p[0],a=p[1],b=p[2],n=n,method=m,t=j,drift_rate=rate,delta=delta,**ev[m]))
     return rows
 
+def rank_percentile(c,t):
+    """Table 3-style percentile-scale average, independent references per chart.
+    Each FR/SA scenario is a restartable task. Rank identity applies only to
+    single charts under continuous statistics and identical generating law.
+    """
+    kind,mi,n,method,u=t
+    fr=kind=="fr_rank"; p=tuple(c["models"][mi]); d=design(c,fr)
+    M=c["fr_M"] if fr else c["M"]
+    # SA uses identical random samples for both percentiles.
+    key=(mi,n,method) if method=="SA" else (mi,n,method,u)
+    def statistic(x):
+        return fast_sa(x,*p[1:]) if method=="SA" else charts.statistic(x,"FR",p,u)
+    def evaluate(L,key2):
+        g=rng(c["seed"],"rank_reference",*key,key2)
+        hits=0
+        for z in batches(M,c["chunk"]):
+            hits+=int(charts.alarm(statistic(core.rvs((z,n),*p,rng=g)),L).sum())
+        return metrics(hits,M)
+    rows=[]; lcl=[]; ucl=[]; last=None
+    for i in range(c["rank_MC"]):
+        g=rng(c["seed"],"rank_boot",*key,i)
+        v=statistic(core.rvs((d.B,n),*p,rng=g))
+        L=charts.limits_from_statistics(v,d,method,p,u); last=L
+        ql,qu=L.displayed
+        lcl.append(ql); ucl.append(qu)
+        rows.append(dict(theta=p[0],a=p[1],b=p[2],n=n,u=u,method=method,replicate=i,
+                         B=d.B,k=d.k,lower=L.lower,upper=L.upper,LCL=ql,UCL=qu,
+                         theoretical_rank_probability=d.achieved,ties=L.ties,**evaluate(L,i)))
+    ql,qu=float(np.mean(lcl)),float(np.mean(ucl))
+    if method=="SA":
+        def invert(q):
+            lo,hi=core.BOUNDS
+            fun=lambda th:float(core.cdf(q,th,*p[1:]))-u
+            if fun(lo)>=0: return lo
+            if fun(hi)<=0: return hi
+            return float(optimize.brentq(fun,lo,hi,xtol=1e-12))
+        lower,upper=invert(qu),invert(ql)
+    else:
+        lower,upper=ql,qu
+    meanL=replace(last,lower=lower,upper=upper,ties=any(r["ties"] for r in rows))
+    rows.append(dict(theta=p[0],a=p[1],b=p[2],n=n,u=u,method=method,replicate="mean_limits",
+                     B=d.B,k=d.k,lower=lower,upper=upper,LCL=ql,UCL=qu,
+                     SDLCL=float(np.std(lcl,ddof=1)) if len(lcl)>1 else None,
+                     SDUCL=float(np.std(ucl,ddof=1)) if len(ucl)>1 else None,
+                     average_scale="percentile",theoretical_rank_probability=None,
+                     ties=meanL.ties,**evaluate(meanL,"mean_limits")))
+    return rows
+
+def resolution_theory():
+    """Table 4 rank-law reference, not a simulation of KwL/FR/SA."""
+    rows=[]
+    for B,kL,kU in ((300,1,1),(1000,1,2),(2000,2,3),(5000,6,7),(10000,13,14),(19999,27,27),(74073,100,100)):
+        s=kL+kU
+        rows.append(dict(B=B,k_L=kL,k_U=kU,expected_p=s/(B+1),
+                         reciprocal_expected_p=(B+1)/s,expected_conditional_ARL=B/(s-1),
+                         beta_shape1=s,beta_shape2=B+1-s,
+                         assumption="iid continuous statistics; one random chart"))
+    return rows
+
 def execute(c,t,tax_path):
     use_fast(); started=time.perf_counter()
     kind=t[0]; g=rng(c["seed"],"task",*t)
@@ -293,8 +356,7 @@ def execute(c,t,tax_path):
     elif kind=="guarantee": rows=guarantee(c,t)
     elif kind=="drift": rows=drift(c,t)
     elif kind in ("rank","fr_rank"):
-        fr=kind=="fr_rank"
-        rows=studies.rank_audit(tuple(c["models"][0]),t[2],design(c,fr),c["fr_M"] if fr else c["M"],g,c["rank_MC"],t[3])
+        rows=rank_percentile(c,t)
     elif kind in ("weibull","fr_weibull"):
         fr=kind=="fr_weibull"
         rows=studies.weibull_comparison((1.5,.8)[t[1]],5,design(c,fr),c["fr_M"] if fr else c["M"],g,shifts=c["shifts"],methods=ALL if fr else FAST)
@@ -385,6 +447,7 @@ def outer_summary(rows,c):
 
 def audit(root,c,runhash,stage_list):
     report={}
+    if "rank" in stage_list: studies.write_rows(root/"merged"/"rank_resolution_theory.csv",resolution_theory())
     for stage in stage_list:
         plan=list(tasks(c,stage)); good=[t for t in plan if valid(root,c,t,runhash)]
         missing=[task_id(t) for t in plan if t not in good] if len(good)<100 else [task_id(t) for t in plan if not valid(root,c,t,runhash)]
